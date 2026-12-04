@@ -3,7 +3,7 @@ using System.Linq.Expressions;
 using AutoValidator.Impl;
 using AutoValidator.Interfaces;
 using AutoValidator.Tests.Models;
-using FluentAssertions;
+using Shouldly;
 using NUnit.Framework;
 
 namespace AutoValidator.Tests
@@ -26,7 +26,7 @@ namespace AutoValidator.Tests
             Action action = () => factory.Invoke(model);
 
             // assert
-            action.Should().NotThrow();
+            action.ShouldNotThrow();
         }
 
         [Test]
@@ -45,7 +45,7 @@ namespace AutoValidator.Tests
             Action action = () => factory.Invoke(model);
 
             // assert
-            action.Should().NotThrow();
+            action.ShouldNotThrow();
         }
 
         [Test]
@@ -64,7 +64,7 @@ namespace AutoValidator.Tests
             Action action = () => factory.Invoke(model);
 
             // assert
-            action.Should().NotThrow();
+            action.ShouldNotThrow();
         }
 
         [Test]
@@ -83,7 +83,7 @@ namespace AutoValidator.Tests
             Action action = () => factory.Invoke(model);
 
             // assert
-            action.Should().NotThrow();
+            action.ShouldNotThrow();
         }
 
         [Test]
@@ -102,7 +102,7 @@ namespace AutoValidator.Tests
             Action action = () => factory.Invoke(model);
 
             // assert
-            action.Should().NotThrow();
+            action.ShouldNotThrow();
         }
 
         [Test]
@@ -121,7 +121,7 @@ namespace AutoValidator.Tests
             Action action = () => factory.Invoke(model);
 
             // assert
-            action.Should().NotThrow();
+            action.ShouldNotThrow();
         }        
     }
 }

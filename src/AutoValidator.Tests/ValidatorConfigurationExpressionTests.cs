@@ -1,7 +1,7 @@
 ﻿using System.Linq;
 using AutoValidator.Impl;
 using AutoValidator.Tests.Models;
-using FluentAssertions;
+using Shouldly;
 using NUnit.Framework;
 
 namespace AutoValidator.Tests
@@ -22,13 +22,13 @@ namespace AutoValidator.Tests
         {
             // arrange
             var p1 = new Profile1();
-            _subject.Profiles.Should().BeEmpty();
+            _subject.Profiles.ShouldBeEmpty();
 
             // act
             _subject.AddProfile(p1);
 
             // assert
-            _subject.Profiles.Should().Contain(x => x.GetType() == p1.GetType());
+            _subject.Profiles.ShouldContain(x => x.GetType() == p1.GetType());
         }
 
         [Test]
@@ -40,27 +40,27 @@ namespace AutoValidator.Tests
             _subject.Settings.UseCamelCase = true;
 
             // assert
-            _subject.Settings.Should().NotBeNull();
-            _subject.Settings.UseCamelCase.Should().BeTrue();
+            _subject.Settings.ShouldNotBeNull();
+            _subject.Settings.UseCamelCase.ShouldBeTrue();
         }
 
         [Test]
         public void Add_Profile_By_Assembly_Is_Stored()
         {
             // arrange
-            _subject.Profiles.Should().BeEmpty();
+            _subject.Profiles.ShouldBeEmpty();
 
             // act
             _subject.AddProfiles(System.Reflection.Assembly.GetExecutingAssembly());
 
             // assert
-            _subject.Profiles.Should().Contain(x => x.GetType() == typeof(DuplicateMappingProfile));
-            _subject.Profiles.Should().Contain(x => x.GetType() == typeof(MissingMappingProfile));
-            _subject.Profiles.Should().Contain(x => x.GetType() == typeof(MultipleMappingErrorsProfile));
-            _subject.Profiles.Should().Contain(x => x.GetType() == typeof(MultipleMappingsProfile));
-            _subject.Profiles.Should().Contain(x => x.GetType() == typeof(MultipleMappingsWithErrorsProfile));
-            _subject.Profiles.Should().Contain(x => x.GetType() == typeof(Profile1));
-            _subject.Profiles.Should().Contain(x => x.GetType() == typeof(Profile2));
+            _subject.Profiles.ShouldContain(x => x.GetType() == typeof(DuplicateMappingProfile));
+            _subject.Profiles.ShouldContain(x => x.GetType() == typeof(MissingMappingProfile));
+            _subject.Profiles.ShouldContain(x => x.GetType() == typeof(MultipleMappingErrorsProfile));
+            _subject.Profiles.ShouldContain(x => x.GetType() == typeof(MultipleMappingsProfile));
+            _subject.Profiles.ShouldContain(x => x.GetType() == typeof(MultipleMappingsWithErrorsProfile));
+            _subject.Profiles.ShouldContain(x => x.GetType() == typeof(Profile1));
+            _subject.Profiles.ShouldContain(x => x.GetType() == typeof(Profile2));
         }
 
         [Test]
@@ -69,15 +69,15 @@ namespace AutoValidator.Tests
             // arrange
             var p1 = new Profile1();
             var p2 = new Profile2();
-            _subject.Profiles.Should().BeEmpty();
+            _subject.Profiles.ShouldBeEmpty();
 
             // act
             _subject.AddProfile(p1);
             _subject.AddProfile(p2);
 
             // assert
-            _subject.Profiles.Should().Contain(x => x.GetType() == p1.GetType());
-            _subject.Profiles.Should().Contain(x => x.GetType() == p2.GetType());
+            _subject.Profiles.ShouldContain(x => x.GetType() == p1.GetType());
+            _subject.Profiles.ShouldContain(x => x.GetType() == p2.GetType());
         }
 
         [Test]
@@ -85,27 +85,27 @@ namespace AutoValidator.Tests
         {
             // arrange
             var p1 = new Profile1();
-            _subject.Profiles.Should().BeEmpty();
+            _subject.Profiles.ShouldBeEmpty();
 
             // act
             _subject.AddProfile(p1);
             _subject.AddProfile(p1);
 
             // assert
-            _subject.Profiles.ToList().Count.Should().Be(1);
+            _subject.Profiles.ToList().Count.ShouldBe(1);
         }
 
         [Test]
         public void Add_Profile_By_GenericType_Is_Stored()
         {
             // arrange
-            _subject.Profiles.Should().BeEmpty();
+            _subject.Profiles.ShouldBeEmpty();
 
             // act
             _subject.AddProfile<Profile1>();
 
             // assert
-            _subject.Profiles.Should().Contain(x => x.GetType() == typeof(Profile1));
+            _subject.Profiles.ShouldContain(x => x.GetType() == typeof(Profile1));
         }
 
         [Test]
@@ -117,35 +117,35 @@ namespace AutoValidator.Tests
             _subject.AddProfile<Profile2>();
 
             // assert
-            _subject.Profiles.Should().Contain(x => x.GetType() == typeof(Profile1));
-            _subject.Profiles.Should().Contain(x => x.GetType() == typeof(Profile2));
+            _subject.Profiles.ShouldContain(x => x.GetType() == typeof(Profile1));
+            _subject.Profiles.ShouldContain(x => x.GetType() == typeof(Profile2));
         }
 
         [Test]
         public void Adding_Same_Profile_By_GenericType_Twice_Will_Not_Double_Up()
         {
             // arrange
-            _subject.Profiles.Should().BeEmpty();
+            _subject.Profiles.ShouldBeEmpty();
 
             // act
             _subject.AddProfile<Profile1>();
             _subject.AddProfile<Profile1>();
 
             // assert
-            _subject.Profiles.ToList().Count.Should().Be(1);
+            _subject.Profiles.ToList().Count.ShouldBe(1);
         }
 
         [Test]
         public void Add_Profile_By_Type_Is_Stored()
         {
             // arrange
-            _subject.Profiles.Should().BeEmpty();
+            _subject.Profiles.ShouldBeEmpty();
 
             // act
             _subject.AddProfile(typeof(Profile1));
 
             // assert
-            _subject.Profiles.Should().Contain(x => x.GetType() == typeof(Profile1));
+            _subject.Profiles.ShouldContain(x => x.GetType() == typeof(Profile1));
         }
 
         [Test]
@@ -158,15 +158,15 @@ namespace AutoValidator.Tests
 
 
             // assert
-            _subject.Profiles.Should().Contain(x => x.GetType() == typeof(Profile1));
-            _subject.Profiles.Should().Contain(x => x.GetType() == typeof(Profile2));
+            _subject.Profiles.ShouldContain(x => x.GetType() == typeof(Profile1));
+            _subject.Profiles.ShouldContain(x => x.GetType() == typeof(Profile2));
         }
 
         [Test]
         public void Adding_Same_Profile_By_Type_Twice_Will_Not_Double_Up()
         {
             // arrange
-            _subject.Profiles.Should().BeEmpty();
+            _subject.Profiles.ShouldBeEmpty();
 
             // act
             _subject.AddProfile(typeof(Profile1));
@@ -174,21 +174,21 @@ namespace AutoValidator.Tests
 
 
             // assert
-            _subject.Profiles.ToList().Count.Should().Be(1);
+            _subject.Profiles.ToList().Count.ShouldBe(1);
         }
         
         [Test]
         public void Adding_Profiles_From_Assembly()
         {
             // arrange
-            _subject.Profiles.Should().BeEmpty();
+            _subject.Profiles.ShouldBeEmpty();
 
             // act
             _subject.AddProfiles(new [] { System.Reflection.Assembly.GetExecutingAssembly() });
 
             // assert
-            _subject.Profiles.Should().Contain(x => x.GetType() == typeof(Profile1));
-            _subject.Profiles.Should().Contain(x => x.GetType() == typeof(Profile2));
+            _subject.Profiles.ShouldContain(x => x.GetType() == typeof(Profile1));
+            _subject.Profiles.ShouldContain(x => x.GetType() == typeof(Profile2));
         }
 
         [Test]
@@ -201,8 +201,8 @@ namespace AutoValidator.Tests
             var result = profile.ValidateExpression();
 
             // assert
-            result.Success.Should().BeTrue();
-            result.ExpressionResults.Count.Should().Be(0);
+            result.Success.ShouldBeTrue();
+            result.ExpressionResults.Count.ShouldBe(0);
         }
 
         [Test]
@@ -215,8 +215,8 @@ namespace AutoValidator.Tests
             var result = profile.ValidateExpression();
 
             // assert
-            result.Success.Should().BeTrue();
-            result.ExpressionResults.Count.Should().Be(0);
+            result.Success.ShouldBeTrue();
+            result.ExpressionResults.Count.ShouldBe(0);
         }
 
         [Test]
@@ -229,13 +229,13 @@ namespace AutoValidator.Tests
             var result = profile.ValidateExpression();
 
             // assert
-            result.Success.Should().BeFalse();
-            result.ExpressionResults.Count.Should().Be(1);
+            result.Success.ShouldBeFalse();
+            result.ExpressionResults.Count.ShouldBe(1);
             var model1Expression = result.ExpressionResults[0];
-            model1Expression.SourceClass.Should().Be<Model1>();
+            model1Expression.SourceClass.ShouldBe(typeof(Model1));
 
             var error = model1Expression.Errors.Single(x => x.PropertyName == "Name");
-            error.Error.Should().Be("Missing mapping for property 'Name'");
+            error.Error.ShouldBe("Missing mapping for property 'Name'");
         }
 
         [Test]
@@ -247,8 +247,8 @@ namespace AutoValidator.Tests
             var result = profile.ValidateExpression();
 
             // assert
-            result.Success.Should().BeTrue();
-            result.ExpressionResults.Count.Should().Be(0);
+            result.Success.ShouldBeTrue();
+            result.ExpressionResults.Count.ShouldBe(0);
         }
 
         [Test]
@@ -260,14 +260,14 @@ namespace AutoValidator.Tests
             var result = profile.ValidateExpression();
 
             // assert
-            result.Success.Should().BeFalse();
-            result.ExpressionResults.Count.Should().Be(1);
+            result.Success.ShouldBeFalse();
+            result.ExpressionResults.Count.ShouldBe(1);
             var model1Expression = result.ExpressionResults[0];
-            model1Expression.SourceClass.Should().Be<Model1>();
+            model1Expression.SourceClass.ShouldBe(typeof(Model1));
 
-            model1Expression.Errors.Count.Should().Be(1);
+            model1Expression.Errors.Count.ShouldBe(1);
             var error = model1Expression.Errors.Single(x => x.PropertyName == "Age");
-            error.Error.Should().Be("Duplicate mapping for property 'Age'");
+            error.Error.ShouldBe("Duplicate mapping for property 'Age'");
         }
        
 
@@ -280,18 +280,18 @@ namespace AutoValidator.Tests
             var result = profile.ValidateExpression();
 
             // assert
-            result.Success.Should().BeFalse();
-            result.ExpressionResults.Count.Should().Be(1);
+            result.Success.ShouldBeFalse();
+            result.ExpressionResults.Count.ShouldBe(1);
             var model1Expression = result.ExpressionResults[0];
-            model1Expression.SourceClass.Should().Be<Model1>();
+            model1Expression.SourceClass.ShouldBe(typeof(Model1));
 
-            model1Expression.Errors.Count.Should().Be(2);
+            model1Expression.Errors.Count.ShouldBe(2);
 
             var error1 = model1Expression.Errors.Single(x => x.PropertyName == "Age");
-            error1.Error.Should().Be("Duplicate mapping for property 'Age'");
+            error1.Error.ShouldBe("Duplicate mapping for property 'Age'");
 
             var error2 = model1Expression.Errors.Single(x => x.PropertyName == "Name");
-            error2.Error.Should().Be("Missing mapping for property 'Name'");
+            error2.Error.ShouldBe("Missing mapping for property 'Name'");
         }
         
         [Test]
@@ -303,23 +303,23 @@ namespace AutoValidator.Tests
             var result = profile.ValidateExpression();
 
             // assert
-            result.Success.Should().BeFalse();
-            result.ExpressionResults.Count.Should().Be(2);
+            result.Success.ShouldBeFalse();
+            result.ExpressionResults.Count.ShouldBe(2);
             var model1Expression = result.ExpressionResults[0];
-            model1Expression.SourceClass.Should().Be<Model1>();
+            model1Expression.SourceClass.ShouldBe(typeof(Model1));
 
-            model1Expression.Errors.Count.Should().Be(1);
+            model1Expression.Errors.Count.ShouldBe(1);
 
             var error1 = model1Expression.Errors.Single(x => x.PropertyName == "Name");
-            error1.Error.Should().Be("Missing mapping for property 'Name'");
+            error1.Error.ShouldBe("Missing mapping for property 'Name'");
             
             var model2Expression = result.ExpressionResults[1];
-            model2Expression.SourceClass.Should().Be<Model2>();
+            model2Expression.SourceClass.ShouldBe(typeof(Model2));
 
             var error2 = model2Expression.Errors.Single(x => x.PropertyName == "Number");
             var error3 = model2Expression.Errors.Single(x => x.PropertyName == "Category");
-            error2.Error.Should().Be("Missing mapping for property 'Number'");
-            error3.Error.Should().Be("Duplicate mapping for property 'Category'");            
+            error2.Error.ShouldBe("Missing mapping for property 'Number'");
+            error3.Error.ShouldBe("Duplicate mapping for property 'Category'");            
         }
 
         [Test]
@@ -333,7 +333,7 @@ namespace AutoValidator.Tests
             var result = _subject.GetConfigurationExpressionValidation();
 
             // assert
-            result.All(v => v.Success).Should().BeTrue();
+            result.All(v => v.Success).ShouldBeTrue();
         }
 
 
@@ -349,7 +349,7 @@ namespace AutoValidator.Tests
             var result = _subject.GetConfigurationExpressionValidation();
 
             // assert
-            result.All(v => v.Success).Should().BeFalse();
+            result.All(v => v.Success).ShouldBeFalse();
         }
 
         [Test]
@@ -362,11 +362,11 @@ namespace AutoValidator.Tests
             var result = profile.ValidateExpression();
 
             // assert
-            result.Success.Should().BeFalse();
-            result.ProfileType.Should().Be<InvalidProfileWithIgnoreUsed>();
+            result.Success.ShouldBeFalse();
+            result.ProfileType.ShouldBe(typeof(InvalidProfileWithIgnoreUsed));
             var expressionResult = result.ExpressionResults[0];
-            expressionResult.SourceClass.Should().Be<Model1>();
-            expressionResult.Errors.Should().Contain(x => x.PropertyName == "Name" && x.Error == "Ignore used with another mapping for property 'Name'");
+            expressionResult.SourceClass.ShouldBe(typeof(Model1));
+            expressionResult.Errors.ShouldContain(x => x.PropertyName == "Name" && x.Error == "Ignore used with another mapping for property 'Name'");
         }
     }
 }

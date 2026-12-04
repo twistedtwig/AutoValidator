@@ -2,7 +2,7 @@
 using NUnit.Framework;
 using System.Linq.Expressions;
 using AutoValidator.Tests.Models;
-using FluentAssertions;
+using Shouldly;
 
 
 namespace AutoValidator.Tests
@@ -30,7 +30,7 @@ namespace AutoValidator.Tests
             var expression = finalExpression.Compile();
             var result = expression.Invoke(model);
 
-            result.Should().BeTrue();
+            result.ShouldBeTrue();
         }
 
         [Test]
@@ -53,7 +53,7 @@ namespace AutoValidator.Tests
             var expression = finalExpression.Compile();
             var result = expression.Invoke(model);
 
-            result.Should().BeTrue();
+            result.ShouldBeTrue();
         }
     }
 }

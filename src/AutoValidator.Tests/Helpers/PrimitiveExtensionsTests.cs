@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 using AutoValidator.Helpers;
-using FluentAssertions;
+using Shouldly;
 using NUnit.Framework;
 
 namespace AutoValidator.Tests.Helpers
@@ -23,7 +23,7 @@ namespace AutoValidator.Tests.Helpers
         [Test]
         public void Should_find_explicitly_implemented_member()
         {
-            PrimitiveHelper.GetFieldOrProperty(typeof(DestinationClass), "Value").Should().NotBeNull();
+            PrimitiveHelper.GetFieldOrProperty(typeof(DestinationClass), "Value").ShouldNotBeNull();
         }        
     }
 }

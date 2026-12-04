@@ -4,7 +4,7 @@ using AutoValidator.Impl;
 using AutoValidator.Interfaces;
 using AutoValidator.Models;
 using AutoValidator.Tests.Models;
-using FluentAssertions;
+using Shouldly;
 using NUnit.Framework;
 
 namespace AutoValidator.Tests
@@ -25,7 +25,7 @@ namespace AutoValidator.Tests
             Action action = () => _subject.AssertExpressionsAreValid();
 
             // assert
-            action.Should().Throw<ConfigurationExpressionException>().WithMessage("No configuration has been setup");
+            action.ShouldThrow<ConfigurationExpressionException>().Message.ShouldBe("No configuration has been setup");
         }
 
         [Test]
@@ -45,9 +45,9 @@ namespace AutoValidator.Tests
             }
             catch (ConfigurationExpressionException ex)
             {
-                ex.Errors.ToList().Count.Should().Be(2);
-                ex.Errors.Should().Contain(e => e.ProfileType == typeof(DuplicateInvalidMappingProfile));
-                ex.Errors.Should().Contain(e => e.ProfileType == typeof(MissingMappingProfile));
+                ex.Errors.ToList().Count.ShouldBe(2);
+                ex.Errors.ShouldContain(e => e.ProfileType == typeof(DuplicateInvalidMappingProfile));
+                ex.Errors.ShouldContain(e => e.ProfileType == typeof(MissingMappingProfile));
             }
         }
 
@@ -69,9 +69,9 @@ namespace AutoValidator.Tests
             }
             catch (ConfigurationExpressionException ex)
             {
-                ex.Errors.ToList().Count.Should().Be(2);
-                ex.Errors.Should().Contain(e => e.ProfileType == typeof(DuplicateInvalidMappingProfile));
-                ex.Errors.Should().Contain(e => e.ProfileType == typeof(MissingMappingProfile));
+                ex.Errors.ToList().Count.ShouldBe(2);
+                ex.Errors.ShouldContain(e => e.ProfileType == typeof(DuplicateInvalidMappingProfile));
+                ex.Errors.ShouldContain(e => e.ProfileType == typeof(MissingMappingProfile));
             }
         }
 
@@ -90,7 +90,7 @@ namespace AutoValidator.Tests
             Action action = () => _subject.AssertExpressionsAreValid();
 
             // assert
-            action.Should().NotThrow();
+            action.ShouldNotThrow();
         }
 
         [Test]
@@ -112,9 +112,9 @@ namespace AutoValidator.Tests
             }
             catch (ConfigurationExpressionException ex)
             {
-                ex.Errors.ToList().Count.Should().Be(2);
-                ex.Errors.Should().Contain(e => e.ProfileType == typeof(DuplicateInvalidMappingProfile));
-                ex.Errors.Should().Contain(e => e.ProfileType == typeof(MissingMappingProfile));
+                ex.Errors.ToList().Count.ShouldBe(2);
+                ex.Errors.ShouldContain(e => e.ProfileType == typeof(DuplicateInvalidMappingProfile));
+                ex.Errors.ShouldContain(e => e.ProfileType == typeof(MissingMappingProfile));
             }
         }
 
@@ -138,9 +138,9 @@ namespace AutoValidator.Tests
             }
             catch (ConfigurationExpressionException ex)
             {
-                ex.Errors.ToList().Count.Should().Be(2);
-                ex.Errors.Should().Contain(e => e.ProfileType == typeof(DuplicateInvalidMappingProfile));
-                ex.Errors.Should().Contain(e => e.ProfileType == typeof(MissingMappingProfile));
+                ex.Errors.ToList().Count.ShouldBe(2);
+                ex.Errors.ShouldContain(e => e.ProfileType == typeof(DuplicateInvalidMappingProfile));
+                ex.Errors.ShouldContain(e => e.ProfileType == typeof(MissingMappingProfile));
             }
         }
 
@@ -161,7 +161,7 @@ namespace AutoValidator.Tests
             Action action = () => _subject.AssertExpressionsAreValid();
 
             // assert
-            action.Should().NotThrow();
+            action.ShouldNotThrow();
         }
 
         [Test]
@@ -175,7 +175,7 @@ namespace AutoValidator.Tests
             Action action = () => _subject.CreateFactory();
 
             // assert
-            action.Should().Throw<ArgumentNullException>().WithMessage("Configuration has not been configured");
+            action.ShouldThrow<ArgumentNullException>().Message.ShouldBe("Configuration has not been configured");
         }
 
         [Test]
@@ -201,13 +201,13 @@ namespace AutoValidator.Tests
             var factory = _subject.CreateFactory();
 
             // assert
-            factory.Should().NotBeNull();
+            factory.ShouldNotBeNull();
 
             var validator = factory.Create<Model1>();
-            validator.Should().NotBeNull();
+            validator.ShouldNotBeNull();
             var validationResult = validator.Validate(model);
-            validationResult.Should().NotBeNull();
-            validationResult.Success.Should().BeTrue();
+            validationResult.ShouldNotBeNull();
+            validationResult.Success.ShouldBeTrue();
         }
 
         [Test]
@@ -234,13 +234,13 @@ namespace AutoValidator.Tests
             var factory = factoryFunc();
 
             // assert
-            factory.Should().BeOfType<ValidatorFactory>();
+            factory.ShouldBeOfType<ValidatorFactory>();
 
             var validator = factory.Create<Model1>();
-            validator.Should().NotBeNull();
+            validator.ShouldNotBeNull();
             var validationResult = validator.Validate(model);
-            validationResult.Should().NotBeNull();
-            validationResult.Success.Should().BeTrue();
+            validationResult.ShouldNotBeNull();
+            validationResult.Success.ShouldBeTrue();
         }
         
         [Test]
@@ -260,7 +260,7 @@ namespace AutoValidator.Tests
             var factory2 = factoryFunc();
 
             // assert
-            factory1.Equals(factory2).Should().BeFalse();
+            factory1.Equals(factory2).ShouldBeFalse();
         }
 
         [Test]
@@ -276,7 +276,7 @@ namespace AutoValidator.Tests
             var mapType = typeof(Model1);
 
             var result = _subject.HasMap(mapType);
-            result.Should().BeTrue();
+            result.ShouldBeTrue();
         }
 
         [Test]
@@ -292,7 +292,7 @@ namespace AutoValidator.Tests
             var mapType = typeof(Model2);
 
             var result = _subject.HasMap(mapType);
-            result.Should().BeFalse();
+            result.ShouldBeFalse();
         }
     }
 }
