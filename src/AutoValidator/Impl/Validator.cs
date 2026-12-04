@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Linq.Expressions;
 using AutoValidator.Helpers;
 using AutoValidator.Interfaces;
@@ -26,7 +27,7 @@ namespace AutoValidator.Impl
             var result = new ValidationResult
             {
                 Success = _errors.Keys.Count == 0,
-                Errors = _errors
+                Errors = _errors.ToDictionary(error => error.Key, error => new List<string>(error.Value))
             };
 
             return result;
