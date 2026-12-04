@@ -13,7 +13,7 @@ namespace AutoValidator.Helpers
         {
             yield return type;
 
-            var baseType = type.BaseType();
+            Type? baseType = type.BaseType();
             while (baseType != null)
             {
                 yield return baseType;
@@ -21,6 +21,6 @@ namespace AutoValidator.Helpers
             }
         }
         
-        public static Type BaseType(this Type type) => type.GetTypeInfo().BaseType;
+        public static Type? BaseType(this Type type) => type.GetTypeInfo().BaseType;
     }
 }

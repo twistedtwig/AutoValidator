@@ -27,7 +27,7 @@ namespace AutoValidator.Impl
 
         public void AddProfile<TProfile>() where TProfile : IClassValidationProfile, new() => AddProfile(new TProfile());
 
-        public void AddProfile(Type profileType) => AddProfile((IClassValidationProfile)Activator.CreateInstance(profileType));
+        public void AddProfile(Type profileType) => AddProfile((IClassValidationProfile)(Activator.CreateInstance(profileType) ?? throw new ArgumentException($"Unable to create profile {profileType}", nameof(profileType))));
 
 
         public void AddProfiles(Assembly assemblyToScan) => AddProfiles(new[] { assemblyToScan });

@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq.Expressions;
 using AutoValidator.Helpers;
 using AutoValidator.Interfaces;
@@ -8,87 +7,76 @@ namespace AutoValidator.Impl
 {
     public abstract class ClassObjectValidatorBase<T, TMember> : IObjectValidator<T>
     {
-        public string PropName { get; private set; }
-        public string FunctionDescription { get; private set; }
-        public string ErrorMessage { get; protected set; }
+        public string PropName { get; }
+        public string FunctionDescription { get; }
+        public string ErrorMessage { get; protected set; } = string.Empty;
 
-        protected Func<T, TMember> MemberSelector { get; private set; }
-        protected IValidatorExpression ValidatorExpression { get; private set; }
-        
-        protected string ErrorMessageFormat { get; private set; }
-        protected List<Object> FormatObjectArgs { get; private set; }
+        protected Func<T, TMember> MemberSelector { get; }
+        protected IValidatorExpression ValidatorExpression { get; }
 
-        private IMemberValidationFunc<T, TMember> _memberValidation;
+        private readonly IMemberValidationFunc<T, TMember> _memberValidation;
         private readonly IValidationExpressionErrorMessageFactory<T, TMember> _validationExpressionErrorMessageFactory;
 
-
-        private void ExamineMemberSelectorExpression(Expression<Func<T, TMember>> memberSelectorExpression)
+        protected ClassObjectValidatorBase(Expression<Func<T, TMember>> memberSelectorExpression, Expression<Func<TMember, IValidatorExpression, bool>> memberValidationFunc)
         {
-            var memberInfo = ReflectionHelper.FindProperty(memberSelectorExpression);
-            PropName = memberInfo.Name;
+            PropName = ReflectionHelper.FindProperty(memberSelectorExpression).Name;
             MemberSelector = memberSelectorExpression.Compile();
-        }
-
-        private void ExamineMemberValidation(Expression<Func<TMember, IValidatorExpression, bool>> memberValidationFunc)
-        {
-            var funcStr = memberValidationFunc.Body.ToString();
-            FunctionDescription = funcStr.Substring(0, funcStr.IndexOf("("));
-
-            _memberValidation = new MemberValidationFunc<T, TMember>(memberValidationFunc.Compile());            
-        }
-
-        private void ExamineMemberValidation(Expression<Func<TMember, T, IValidatorExpression, bool>> memberValidationFunc)
-        {
-            var memberExp = memberValidationFunc;
-            var funcStr = memberValidationFunc.Body.ToString();
-            FunctionDescription = funcStr.Substring(0, funcStr.IndexOf("("));
-
-            _memberValidation = new MemberAndClassValidationFunc<T, TMember>(memberValidationFunc.Compile());
-        }
-        
-        protected ClassObjectValidatorBase()
-        {
             ValidatorExpression = new ClassValidatorExpression();
-            _validationExpressionErrorMessageFactory = new ValidationExpressionErrorMessageFactory<T, TMember>();
-        }
+            FunctionDescription = DescribeFunction(memberValidationFunc);
+            _memberValidation = new MemberValidationFunc<T, TMember>(memberValidationFunc.Compile());
 
-        protected ClassObjectValidatorBase(Expression<Func<T, TMember>> memberSelectorExpression, Expression<Func<TMember, IValidatorExpression, bool>> memberValidationFunc) : this()
-        {
-            ExamineMemberSelectorExpression(memberSelectorExpression);
-            ExamineMemberValidation(memberValidationFunc);
+            _validationExpressionErrorMessageFactory = new ValidationExpressionErrorMessageFactory<T, TMember>();
             _validationExpressionErrorMessageFactory.SetPropName(PropName);
             _validationExpressionErrorMessageFactory.SetupExpression(memberValidationFunc);
         }
 
-        protected ClassObjectValidatorBase(Expression<Func<T, TMember>> memberSelectorExpression, Expression<Func<TMember, T, IValidatorExpression, bool>> memberValidationFunc) : this()
+        protected ClassObjectValidatorBase(Expression<Func<T, TMember>> memberSelectorExpression, Expression<Func<TMember, T, IValidatorExpression, bool>> memberValidationFunc)
         {
-            ExamineMemberSelectorExpression(memberSelectorExpression);
-            ExamineMemberValidation(memberValidationFunc);
+            PropName = ReflectionHelper.FindProperty(memberSelectorExpression).Name;
+            MemberSelector = memberSelectorExpression.Compile();
+            ValidatorExpression = new ClassValidatorExpression();
+            FunctionDescription = DescribeFunction(memberValidationFunc);
+            _memberValidation = new MemberAndClassValidationFunc<T, TMember>(memberValidationFunc.Compile());
+
+            _validationExpressionErrorMessageFactory = new ValidationExpressionErrorMessageFactory<T, TMember>();
             _validationExpressionErrorMessageFactory.SetPropName(PropName);
             _validationExpressionErrorMessageFactory.SetupExpression(memberValidationFunc);
         }
 
         public bool Validate(T obj)
         {
-            TMember member = MemberSelector.Invoke(obj);
-            var validate = _memberValidation.Invoke(obj, member, ValidatorExpression);
+            var valid = Validate(obj, out var errorMessage);
+            ErrorMessage = errorMessage;
+            return valid;
+        }
 
-            if (!validate)
+        public bool Validate(T obj, out string errorMessage)
+        {
+            var member = MemberSelector.Invoke(obj);
+            var valid = _memberValidation.Invoke(obj, member, ValidatorExpression);
+
+            if (valid)
             {
-                var formattingInfo = _validationExpressionErrorMessageFactory.Invoke(obj);
-                ErrorMessageFormat = formattingInfo.Item1;
-                FormatObjectArgs = formattingInfo.Item2;
-
-                FormatObjectArgs.Add(member);
-
-                ErrorMessage = string.Format(ErrorMessageFormat, FormatObjectArgs.ToArray());
-            }
-            else
-            {
-                ErrorMessage = string.Empty;
+                errorMessage = string.Empty;
+                return true;
             }
 
-            return validate;
+            var formattingInfo = _validationExpressionErrorMessageFactory.Invoke(obj);
+            var formatArguments = formattingInfo.Item2;
+            formatArguments.Add(member);
+
+            errorMessage = string.Format(formattingInfo.Item1, formatArguments.ToArray());
+            return false;
+        }
+
+        private static string DescribeFunction(LambdaExpression memberValidationFunc)
+        {
+            if (memberValidationFunc.Body is MethodCallExpression methodCall)
+            {
+                return methodCall.Method.Name;
+            }
+
+            return memberValidationFunc.Body.ToString();
         }
     }
 }

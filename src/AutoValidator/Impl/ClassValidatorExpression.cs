@@ -12,7 +12,7 @@ namespace AutoValidator.Impl
             return true;
         }
 
-        public bool IsEmailAddress(string email, string message = null)
+        public bool IsEmailAddress(string? email, string? message = null)
         {
             bool valid = false;
             if (!string.IsNullOrWhiteSpace(email))
@@ -25,27 +25,27 @@ namespace AutoValidator.Impl
             return valid;
         }
 
-        public bool NotNullOrEmpty(string text, string message = null)
+        public bool NotNullOrEmpty(string? text, string? message = null)
         {
             return !string.IsNullOrWhiteSpace(text);
         }
 
-        public bool MinLength(string text, int minLength, string message = null)
+        public bool MinLength(string? text, int minLength, string? message = null)
         {
             return text != null && text.Length >= minLength;
         }
 
-        public bool MaxLength(string text, int maxLength, string message = null)
+        public bool MaxLength(string? text, int maxLength, string? message = null)
         {
             return text != null && text.Length <= maxLength;
         }
 
-        public bool MinValue(int value, int min, string message = null)
+        public bool MinValue(int value, int min, string? message = null)
         {
             return value >= min;
         }
 
-        public bool IsNotNull(object obj, string message = null)
+        public bool IsNotNull(object? obj, string? message = null)
         {
             return obj != null;
 //            if (obj == null) return false;

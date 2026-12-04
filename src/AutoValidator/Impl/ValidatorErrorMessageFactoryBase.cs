@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq.Expressions;
 using AutoValidator.Helpers;
@@ -7,30 +7,30 @@ namespace AutoValidator.Impl
 {
     public abstract class ValidatorErrorMessageFactoryBase<T, TMember>
     {
-        protected string PropName;
+        protected string? PropName;
 
         public void SetPropName(string name)
         {
             if (string.IsNullOrWhiteSpace(name))
             {
-                throw new ArgumentNullException("name", "Propname must be provided");
+                throw new ArgumentNullException(nameof(name), "Propname must be provided");
             }
+
             PropName = name;
         }
 
         protected string GetArgumentMessageOverride(T obj, MethodCallExpression methodCall, int index)
         {
-            var argValue = GetArgumentValue(obj, methodCall, methodCall.Arguments[index])[0];
-            return argValue != null ? argValue.ToString() : string.Empty;
+            var values = GetArgumentValue(obj, methodCall.Arguments[index]);
+            return values.Count > 0 && values[0] != null ? values[0]!.ToString() ?? string.Empty : string.Empty;
         }
 
-        protected List<object> GetArgumentValue(T obj, MethodCallExpression wholeExpression, Expression methodExpression)
+        protected List<object?> GetArgumentValue(T obj, Expression argumentExpression)
         {
-            var visitor = new ValueExtractor<T, TMember>(obj, wholeExpression);
-            visitor.Visit(methodExpression);
+            var visitor = new ValueExtractor<T, TMember>(obj);
+            visitor.Visit(argumentExpression);
 
-            var args = visitor.Arguments;
-            return args;
+            return visitor.Arguments;
         }
     }
 }

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq.Expressions;
 using AutoValidator.Interfaces;
 using AutoValidator.Models;
@@ -6,17 +6,19 @@ using AutoValidator.Models;
 namespace AutoValidator.Impl
 {
     public class MappingExpression<T> : MappingExpressionBase<T>, IMappingExpression<T>
-    {        
+    {
+        private const string DefaultCustomErrorMessage = "{0} did not pass validation";
+
         public ValidationResult Validate(T obj, ValidatorSettings settings)
         {
             var result = new ValidationResult(settings);
 
             foreach (var constraint in Constraints)
             {
-                if(!constraint.Validate(obj))
+                if (!constraint.Validate(obj, out var errorMessage))
                 {
                     result.Success = false;
-                    result.AddError(constraint.PropName, constraint.ErrorMessage);
+                    result.AddError(constraint.PropName, errorMessage);
                 }
             }
 
@@ -35,16 +37,15 @@ namespace AutoValidator.Impl
             return this;
         }
 
-        public IMappingExpression<T> ForMember<TMember>(Expression<Func<T, TMember>> memberSelectorExpression, Expression<Func<TMember, bool>> memberValidationFunc, string errorMessage = null)
+        public IMappingExpression<T> ForMember<TMember>(Expression<Func<T, TMember>> memberSelectorExpression, Expression<Func<TMember, bool>> memberValidationFunc, string? errorMessage = null)
         {
-            Constraints.Add(new ObjectValidator<T, TMember>(memberSelectorExpression, memberValidationFunc, errorMessage ?? memberSelectorExpression + " did not pass validation"));
+            Constraints.Add(new ObjectValidator<T, TMember>(memberSelectorExpression, memberValidationFunc, errorMessage ?? DefaultCustomErrorMessage));
             return this;
         }
 
-        public IMappingExpression<T> ForMember<TMember>(Expression<Func<T, TMember>> memberSelectorExpression, Expression<Func<TMember, T, bool>> memberValidationFunc,
-            string errorMessage = null)
+        public IMappingExpression<T> ForMember<TMember>(Expression<Func<T, TMember>> memberSelectorExpression, Expression<Func<TMember, T, bool>> memberValidationFunc, string? errorMessage = null)
         {
-            Constraints.Add(new ObjectValidator<T, TMember>(memberSelectorExpression, memberValidationFunc, errorMessage ?? memberSelectorExpression + " did not pass validation"));
+            Constraints.Add(new ObjectValidator<T, TMember>(memberSelectorExpression, memberValidationFunc, errorMessage ?? DefaultCustomErrorMessage));
             return this;
         }
     }

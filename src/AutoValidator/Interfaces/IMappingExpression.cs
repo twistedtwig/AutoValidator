@@ -45,7 +45,7 @@ namespace AutoValidator.Interfaces
         /// <param name="memberValidationFunc">Custom function to validate the member.  Takes TMember, must return bool</param>
         /// <param name="errorMessage">error message string format</param>
         /// <returns></returns>
-        IMappingExpression<T> ForMember<TMember>(Expression<Func<T, TMember>> memberSelectorExpression, Expression<Func<TMember, bool>> memberValidationFunc, string errorMessage = null);
+        IMappingExpression<T> ForMember<TMember>(Expression<Func<T, TMember>> memberSelectorExpression, Expression<Func<TMember, bool>> memberValidationFunc, string? errorMessage = null);
 
         /// <summary>
         /// Custom Mapping expression.
@@ -60,6 +60,6 @@ namespace AutoValidator.Interfaces
         /// <param name="memberValidationFunc">Custom function to validate the member.  Takes TMember and T, must return bool</param>
         /// <param name="errorMessage">error message string format</param>
         /// <returns></returns>
-        IMappingExpression<T> ForMember<TMember>(Expression<Func<T, TMember>> memberSelectorExpression, Expression<Func<TMember, T, bool>> memberValidationFunc, string errorMessage = null);
+        IMappingExpression<T> ForMember<TMember>(Expression<Func<T, TMember>> memberSelectorExpression, Expression<Func<TMember, T, bool>> memberValidationFunc, string? errorMessage = null);
     }
 }
