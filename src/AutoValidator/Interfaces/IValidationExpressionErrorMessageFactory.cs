@@ -30,6 +30,6 @@ namespace AutoValidator.Interfaces
         /// <typeparam name="T"></typeparam>
         /// <param name="obj"></param>
         /// <returns></returns>
-        Tuple<string, List<object>> Invoke(T obj);
+        Tuple<string, List<object?>> Invoke(T obj);
     }
 }

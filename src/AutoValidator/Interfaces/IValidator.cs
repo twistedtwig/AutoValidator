@@ -14,7 +14,7 @@ namespace AutoValidator.Interfaces
         /// <param name="email">the value of the email address to be checked</param>
         /// <param name="message">optional error message, leave blank to use default</param>
         /// <returns>bool</returns>
-        IValidator IsEmailAddress(string email, string propName = "email", string message = null);
+        IValidator IsEmailAddress(string? email, string propName = "email", string? message = null);
 
         //string expressions
 
@@ -24,7 +24,7 @@ namespace AutoValidator.Interfaces
         /// <param name="text">string to be checked</param>
         /// <param name="message">optional error message, leave blank to use default</param>
         /// <returns>bool</returns>
-        IValidator NotNullOrEmpty(string text, string propName, string message = null);
+        IValidator NotNullOrEmpty(string? text, string propName, string? message = null);
 
         /// <summary>
         /// Checks to see if a string is of a minimum length
@@ -34,7 +34,7 @@ namespace AutoValidator.Interfaces
         /// <param name="minLength">min length of the string</param>
         /// <param name="message">optional error message, leave blank to use default</param>
         /// <returns>bool</returns>
-        IValidator MinLength(string text, int minLength, string propName, string message = null);
+        IValidator MinLength(string? text, int minLength, string propName, string? message = null);
 
         /// <summary>
         /// Checks to see if a string is a maximum length
@@ -44,7 +44,7 @@ namespace AutoValidator.Interfaces
         /// <param name="minLength">max length of the string</param>
         /// <param name="message">optional error message, leave blank to use default</param>
         /// <returns>bool</returns>
-        IValidator MaxLength(string text, int maxLength, string propName, string message = null);
+        IValidator MaxLength(string? text, int maxLength, string propName, string? message = null);
 
 
         //int expressions 
@@ -56,7 +56,7 @@ namespace AutoValidator.Interfaces
         /// <param name="propName"></param>
         /// <param name="message"></param>
         /// <returns></returns>
-        IValidator MinValue(int value, int min, string propName, string message = null);
+        IValidator MinValue(int value, int min, string propName, string? message = null);
 
         /// <summary>
         /// Checks to see if the object is not null
@@ -65,7 +65,7 @@ namespace AutoValidator.Interfaces
         /// <param name="propName">The name of the property, to be used in errors</param>
 
         /// <returns></returns>
-        IValidator IsNotNull(object obj, string propName, string message = null);
+        IValidator IsNotNull(object? obj, string propName, string? message = null);
 
         /// <summary>
         /// Custom validation expression
@@ -105,7 +105,7 @@ namespace AutoValidator.Interfaces
         /// <param name="email">the value of the email address to be checked</param>
         /// <param name="message">optional error message, leave blank to use default</param>
         /// <returns>bool</returns>
-        bool IsEmailAddress(string email, string message = null);
+        bool IsEmailAddress(string? email, string? message = null);
 
         //string expressions
 
@@ -115,7 +115,7 @@ namespace AutoValidator.Interfaces
         /// <param name="text">string to be checked</param>
         /// <param name="message">optional error message, leave blank to use default</param>
         /// <returns>bool</returns>
-        bool NotNullOrEmpty(string text, string message = null);
+        bool NotNullOrEmpty(string? text, string? message = null);
 
         /// <summary>
         /// Checks to see if a string is of a minimum length
@@ -125,7 +125,7 @@ namespace AutoValidator.Interfaces
         /// <param name="minLength">min length of the string</param>
         /// <param name="message">optional error message, leave blank to use default</param>
         /// <returns>bool</returns>
-        bool MinLength(string text, int minLength, string message = null);
+        bool MinLength(string? text, int minLength, string? message = null);
 
         /// <summary>
         /// Checks to see if a string is a maximum length
@@ -135,7 +135,7 @@ namespace AutoValidator.Interfaces
         /// <param name="minLength">max length of the string</param>
         /// <param name="message">optional error message, leave blank to use default</param>
         /// <returns>bool</returns>
-        bool MaxLength(string text, int maxLength, string message = null);
+        bool MaxLength(string? text, int maxLength, string? message = null);
 
         //int expressions
         /// <summary>
@@ -145,14 +145,14 @@ namespace AutoValidator.Interfaces
         /// <param name="min">Minimum the value should be</param>
         /// <param name="message">optional error message, leave blank to use default</param>
         /// <returns>bool</returns>
-        bool MinValue(int value, int min, string message = null);
+        bool MinValue(int value, int min, string? message = null);
 
         /// <summary>
         /// Check if an object is null or not.
         /// </summary>
         /// <param name="obj"></param>
         /// <returns></returns>
-        bool IsNotNull(object obj, string message = null);
+        bool IsNotNull(object? obj, string? message = null);
     }
 
 }

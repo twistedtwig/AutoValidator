@@ -10,52 +10,40 @@ namespace AutoValidator.Helpers
 {
     internal class ValueExtractor<T, TMember> : ExpressionVisitor
     {
-        private readonly Dictionary<Type, Dictionary<string, object>> anonymousFields;
+        private readonly Dictionary<Type, Dictionary<string, object?>> _anonymousFields;
         private readonly T _item;
-        private readonly MethodCallExpression _wholeExpression;
 
-        public ValueExtractor(T item, MethodCallExpression expression)
+        public ValueExtractor(T item)
         {
-            Arguments = new List<object>();
-            anonymousFields = new Dictionary<Type, Dictionary<string, object>>();
+            Arguments = new List<object?>();
+            _anonymousFields = new Dictionary<Type, Dictionary<string, object?>>();
 
             _item = item;
-            _wholeExpression = expression;
         }
 
-        public List<object> Arguments { get; }
+        public List<object?> Arguments { get; }
 
         protected override Expression VisitMember(MemberExpression node)
         {
             var memberName = node.Member.Name;
             var type = node.Member.DeclaringType;
 
-            var memberType = node.NodeType;
-            if (memberType == ExpressionType.MemberAccess)
+            if (node.NodeType == ExpressionType.MemberAccess
+                && node.Expression is MemberExpression memberExpression
+                && memberExpression.Expression is ParameterExpression)
             {
-                if (node.Expression is MemberExpression memberExpression)
+                var parentValue = GetPropertyValueOfItem(memberExpression.Member.Name);
+                if (parentValue != null)
                 {
-                    if (memberExpression.Expression is ParameterExpression secondLevelExpression)
-                    {
-                        var secondLevelMember = memberExpression.Member;
-
-                        var parameter = Expression.Parameter(typeof(T), secondLevelExpression.Name);
-                        var propExpression = Expression.PropertyOrField(parameter, typeof(T).GetProperty(secondLevelMember.Name).Name);
-
-                        var compiledExpression = Expression.Lambda<Func<T, object>>(propExpression, parameter).Compile();
-                        var result = compiledExpression.Invoke(_item);
-
-                        var value = result.GetType().GetProperty(memberName).GetValue(result);
-                        Arguments.Add(value);
-                    }
+                    Arguments.Add(parentValue.GetType().GetProperty(memberName)?.GetValue(parentValue));
                 }
             }
 
             var baseResult = base.VisitMember(node);
 
-            if (anonymousFields.ContainsKey(type))
+            if (type != null && _anonymousFields.TryGetValue(type, out var fields))
             {
-                Arguments.Add(anonymousFields[type][memberName]);
+                Arguments.Add(fields[memberName]);
             }
 
             return baseResult;
@@ -63,18 +51,16 @@ namespace AutoValidator.Helpers
 
         protected override Expression VisitMethodCall(MethodCallExpression expression)
         {
-            var arguments = expression.Arguments;
-            var method = expression.Method;
-            if (expression.Object is MemberExpression propToCallMethodOn)
+            if (expression.Object is MemberExpression propertyToCallMethodOn)
             {
-                if (propToCallMethodOn.Expression is ParameterExpression propObjExpression)
+                if (propertyToCallMethodOn.Expression is ParameterExpression)
                 {
-                    ProcessParameterExpressionToGetArgument(propObjExpression, propToCallMethodOn, method, arguments);
+                    ProcessParameterExpressionToGetArgument(propertyToCallMethodOn, expression.Method, expression.Arguments);
                 }
 
-                if (propToCallMethodOn.Expression.NodeType == ExpressionType.MemberAccess)
+                if (propertyToCallMethodOn.Expression?.NodeType == ExpressionType.MemberAccess)
                 {
-                    ProcessMemberAccessToGetArgument(propToCallMethodOn);
+                    ProcessMemberAccessToGetArgument(propertyToCallMethodOn);
                 }
             }
 
@@ -84,60 +70,73 @@ namespace AutoValidator.Helpers
         protected override Expression VisitConstant(ConstantExpression node)
         {
             var constantType = node.Type;
-            if (constantType == typeof(int) || constantType == typeof(string)) // and so on
+            if (IsSimpleValueType(constantType))
             {
                 Arguments.Add(node.Value);
             }
-            else if (IsAnonymousType(constantType) && !anonymousFields.ContainsKey(constantType))
+            else if (IsAnonymousType(constantType) && !_anonymousFields.ContainsKey(constantType))
             {
-                var fields = new Dictionary<string, object>();
-                anonymousFields.Add(constantType, fields);
+                var fields = new Dictionary<string, object?>();
+                _anonymousFields.Add(constantType, fields);
 
                 foreach (var field in constantType.GetFields(BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.GetField))
+                {
                     fields.Add(field.Name, field.GetValue(node.Value));
+                }
             }
 
             return base.VisitConstant(node);
         }
 
-        private void ProcessMemberAccessToGetArgument(MemberExpression propToCallMethodOn)
+        private object? GetPropertyValueOfItem(string propertyName)
         {
-            var memberProperty = propToCallMethodOn.Member;
-            var propAccessExpression = propToCallMethodOn.Expression as MemberExpression;
-            var accessName = propAccessExpression.Member.Name;
+            var property = typeof(T).GetProperty(propertyName);
+            return property?.GetValue(_item);
+        }
 
-            if (propAccessExpression.Expression is ParameterExpression propAccessObjExpression)
+        private void ProcessMemberAccessToGetArgument(MemberExpression propertyToCallMethodOn)
+        {
+            if (propertyToCallMethodOn.Expression is MemberExpression propertyAccessExpression
+                && propertyAccessExpression.Expression is ParameterExpression)
             {
-                var objExpression = Expression.Parameter(typeof(T), propAccessObjExpression.Name);
-                var objFieldExpression = Expression.PropertyOrField(objExpression, typeof(T).GetProperty(accessName).Name);
-                var value = Expression.Lambda(objFieldExpression, objExpression).Compile().DynamicInvoke(_item);
-
-                if (value != null)
+                var value = GetPropertyValueOfItem(propertyAccessExpression.Member.Name);
+                var result = value?.GetType().GetProperty(propertyToCallMethodOn.Member.Name)?.GetValue(value, null);
+                if (result != null)
                 {
-                    var result = value.GetType().GetProperty(memberProperty.Name).GetValue(value, null);
-                    if (result != null)
-                    {
-                        Arguments.Add(result);
-                    }
+                    Arguments.Add(result);
                 }
             }
         }
 
-        private void ProcessParameterExpressionToGetArgument(ParameterExpression propObjExpression, MemberExpression propToCallMethodOn, MethodInfo method, ReadOnlyCollection<Expression> arguments)
+        private void ProcessParameterExpressionToGetArgument(MemberExpression propertyToCallMethodOn, MethodInfo method, ReadOnlyCollection<Expression> arguments)
         {
-            var propName = propObjExpression.Name;
-            var propMemberName = propToCallMethodOn.Member.Name;
+            var value = GetPropertyValueOfItem(propertyToCallMethodOn.Member.Name);
+            if (value == null)
+            {
+                return;
+            }
 
-            var parameter = Expression.Parameter(typeof(T), propName);
-            var propExpression = Expression.PropertyOrField(parameter, typeof(T).GetProperty(propMemberName).Name);
+            var methodArguments = arguments.OfType<ConstantExpression>().Select(argument => argument.Value).ToArray();
+            if (methodArguments.Length != arguments.Count)
+            {
+                return;
+            }
 
-            var value = Expression.Lambda(propExpression, parameter).Compile().DynamicInvoke(_item);
-
-            var result = method.Invoke(value, arguments.Cast<ConstantExpression>().Select(a => a.Value).ToArray());
+            var result = method.Invoke(value, methodArguments);
             if (result != null)
             {
                 Arguments.Add(result);
             }
+        }
+
+        private static bool IsSimpleValueType(Type type)
+        {
+            var underlyingType = Nullable.GetUnderlyingType(type) ?? type;
+            return underlyingType.IsPrimitive
+                || underlyingType == typeof(string)
+                || underlyingType == typeof(decimal)
+                || underlyingType == typeof(Guid)
+                || underlyingType == typeof(DateTime);
         }
 
         private static bool IsAnonymousType(Type type)

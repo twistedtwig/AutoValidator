@@ -1,4 +1,6 @@
-﻿namespace AutoValidator.Constants
+using System.Collections.Generic;
+
+namespace AutoValidator.Constants
 {
     public class ValidationMessageConstStrings
     {
@@ -10,5 +12,16 @@
         public static string IntMinValue => "{1} should be at least {0}";
         public static string Ignore => "Ignoring property {0}";
         public static string IsNotNull => "{0} Is Null";
+
+        internal static IReadOnlyDictionary<string, string> DefaultMessages { get; } = new Dictionary<string, string>
+        {
+            ["Ignore"] = Ignore,
+            ["IsEmailAddress"] = InvalidEmail,
+            ["NotNullOrEmpty"] = StringNotNullOrEmpty,
+            ["MinLength"] = StringMinLength,
+            ["MaxLength"] = StringMaxLength,
+            ["MinValue"] = IntMinValue,
+            ["IsNotNull"] = IsNotNull,
+        };
     }
 }
