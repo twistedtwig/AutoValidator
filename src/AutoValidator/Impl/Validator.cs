@@ -94,6 +94,86 @@ namespace AutoValidator.Impl
             return this;
         }
 
+        public IValidator MinValue(long value, long min, string propName, string? message = null)
+        {
+            if (!_expressionValidator.MinValue(value, min, message))
+            {
+                LogError(propName, GetErrorMessage((val, exp) => exp.MinValue(val, min, message), value, propName));
+            }
+
+            return this;
+        }
+
+        public IValidator MinValue(decimal value, decimal min, string propName, string? message = null)
+        {
+            if (!_expressionValidator.MinValue(value, min, message))
+            {
+                LogError(propName, GetErrorMessage((val, exp) => exp.MinValue(val, min, message), value, propName));
+            }
+
+            return this;
+        }
+
+        public IValidator MaxValue(int value, int max, string propName, string? message = null)
+        {
+            if (!_expressionValidator.MaxValue(value, max, message))
+            {
+                LogError(propName, GetErrorMessage((val, exp) => exp.MaxValue(val, max, message), value, propName));
+            }
+
+            return this;
+        }
+
+        public IValidator MaxValue(long value, long max, string propName, string? message = null)
+        {
+            if (!_expressionValidator.MaxValue(value, max, message))
+            {
+                LogError(propName, GetErrorMessage((val, exp) => exp.MaxValue(val, max, message), value, propName));
+            }
+
+            return this;
+        }
+
+        public IValidator MaxValue(decimal value, decimal max, string propName, string? message = null)
+        {
+            if (!_expressionValidator.MaxValue(value, max, message))
+            {
+                LogError(propName, GetErrorMessage((val, exp) => exp.MaxValue(val, max, message), value, propName));
+            }
+
+            return this;
+        }
+
+        public IValidator LengthBetween(string? text, int minLength, int maxLength, string propName, string? message = null)
+        {
+            if (!_expressionValidator.LengthBetween(text, minLength, maxLength, message))
+            {
+                LogError(propName, GetErrorMessage((val, exp) => exp.LengthBetween(val, minLength, maxLength, message), text, propName));
+            }
+
+            return this;
+        }
+
+        public IValidator IsNotEmpty(Guid value, string propName, string? message = null)
+        {
+            if (!_expressionValidator.IsNotEmpty(value, message))
+            {
+                LogError(propName, GetErrorMessage((val, exp) => exp.IsNotEmpty(val, message), value, propName));
+            }
+
+            return this;
+        }
+
+        public IValidator IsNotEmpty(Guid? value, string propName, string? message = null)
+        {
+            if (!_expressionValidator.IsNotEmpty(value, message))
+            {
+                LogError(propName, GetErrorMessage((val, exp) => exp.IsNotEmpty(val, message), value, propName));
+            }
+
+            return this;
+        }
+
         public IValidator IsNotNull(object? obj, string propName, string? message = null)
         {
             if (!_expressionValidator.IsNotNull(obj))

@@ -58,6 +58,31 @@ namespace AutoValidator.Interfaces
         /// <returns></returns>
         IValidator MinValue(int value, int min, string propName, string? message = null);
 
+        IValidator MinValue(long value, long min, string propName, string? message = null);
+
+        IValidator MinValue(decimal value, decimal min, string propName, string? message = null);
+
+        /// <summary>
+        /// Is the value no greater than the max
+        /// </summary>
+        IValidator MaxValue(int value, int max, string propName, string? message = null);
+
+        IValidator MaxValue(long value, long max, string propName, string? message = null);
+
+        IValidator MaxValue(decimal value, decimal max, string propName, string? message = null);
+
+        /// <summary>
+        /// Checks a string is not null and its length is between minLength and maxLength (inclusive)
+        /// </summary>
+        IValidator LengthBetween(string? text, int minLength, int maxLength, string propName, string? message = null);
+
+        /// <summary>
+        /// Checks a Guid is not Guid.Empty (or null)
+        /// </summary>
+        IValidator IsNotEmpty(Guid value, string propName, string? message = null);
+
+        IValidator IsNotEmpty(Guid? value, string propName, string? message = null);
+
         /// <summary>
         /// Checks to see if the object is not null
         /// </summary>
@@ -146,6 +171,35 @@ namespace AutoValidator.Interfaces
         /// <param name="message">optional error message, leave blank to use default</param>
         /// <returns>bool</returns>
         bool MinValue(int value, int min, string? message = null);
+
+        bool MinValue(long value, long min, string? message = null);
+
+        bool MinValue(decimal value, decimal min, string? message = null);
+
+        /// <summary>
+        /// Is the value no greater than the max
+        /// </summary>
+        /// <param name="value">Value to be checked</param>
+        /// <param name="max">Maximum the value can be</param>
+        /// <param name="message">optional error message, leave blank to use default</param>
+        /// <returns>bool</returns>
+        bool MaxValue(int value, int max, string? message = null);
+
+        bool MaxValue(long value, long max, string? message = null);
+
+        bool MaxValue(decimal value, decimal max, string? message = null);
+
+        /// <summary>
+        /// Checks a string is not null and its length is between minLength and maxLength (inclusive)
+        /// </summary>
+        bool LengthBetween(string? text, int minLength, int maxLength, string? message = null);
+
+        /// <summary>
+        /// Checks a Guid is not Guid.Empty (or null)
+        /// </summary>
+        bool IsNotEmpty(Guid value, string? message = null);
+
+        bool IsNotEmpty(Guid? value, string? message = null);
 
         /// <summary>
         /// Check if an object is null or not.
