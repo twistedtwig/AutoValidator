@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="../README.md" />
+  </Folder>
+  <Folder Name="/examples/">
+    <Project Path="../Examples/ConsoleExample/ConsoleExample.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="AutoValidator.Extensions.DependencyInjection.Tests/AutoValidator.Extensions.DependencyInjection.Tests.csproj" />
+    <Project Path="AutoValidator.Tests/AutoValidator.Tests.csproj" />
+  </Folder>
+  <Project Path="AutoValidator.Extensions.DependencyInjection/AutoValidator.Extensions.DependencyInjection.csproj" />
+  <Project Path="AutoValidator/AutoValidator.csproj" />
+</Solution>
