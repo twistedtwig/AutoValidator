@@ -12,6 +12,9 @@ namespace AutoValidator.Constants
         public static string IntMinValue => "{1} should be at least {0}";
         public static string Ignore => "Ignoring property {0}";
         public static string IsNotNull => "{0} Is Null";
+        public static string MaxValue => "{1} should not be greater than {0}";
+        public static string StringLengthBetween => "{2} must be between {0} and {1} characters long";
+        public static string GuidNotEmpty => "{0} must not be empty";
 
         internal static IReadOnlyDictionary<string, string> DefaultMessages { get; } = new Dictionary<string, string>
         {
@@ -22,6 +25,9 @@ namespace AutoValidator.Constants
             ["MaxLength"] = StringMaxLength,
             ["MinValue"] = IntMinValue,
             ["IsNotNull"] = IsNotNull,
+            ["MaxValue"] = MaxValue,
+            ["LengthBetween"] = StringLengthBetween,
+            ["IsNotEmpty"] = GuidNotEmpty,
         };
     }
 }

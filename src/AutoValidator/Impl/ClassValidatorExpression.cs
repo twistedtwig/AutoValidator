@@ -45,16 +45,49 @@ namespace AutoValidator.Impl
             return value >= min;
         }
 
+        public bool MinValue(long value, long min, string? message = null)
+        {
+            return value >= min;
+        }
+
+        public bool MinValue(decimal value, decimal min, string? message = null)
+        {
+            return value >= min;
+        }
+
+        public bool MaxValue(int value, int max, string? message = null)
+        {
+            return value <= max;
+        }
+
+        public bool MaxValue(long value, long max, string? message = null)
+        {
+            return value <= max;
+        }
+
+        public bool MaxValue(decimal value, decimal max, string? message = null)
+        {
+            return value <= max;
+        }
+
+        public bool LengthBetween(string? text, int minLength, int maxLength, string? message = null)
+        {
+            return text != null && text.Length >= minLength && text.Length <= maxLength;
+        }
+
+        public bool IsNotEmpty(Guid value, string? message = null)
+        {
+            return value != Guid.Empty;
+        }
+
+        public bool IsNotEmpty(Guid? value, string? message = null)
+        {
+            return value.HasValue && value.Value != Guid.Empty;
+        }
+
         public bool IsNotNull(object? obj, string? message = null)
         {
             return obj != null;
-//            if (obj == null) return false;
-//            
-//            Type type = obj.GetType();
-//            if (!type.IsValueType) return true; // ref-type
-//            if (Nullable.GetUnderlyingType(type) != null) return true; // Nullable<T>
-//
-//            return false; // value-type
         }
     }
 }
