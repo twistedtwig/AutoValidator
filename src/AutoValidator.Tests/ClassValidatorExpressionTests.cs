@@ -1,6 +1,6 @@
 ﻿using AutoValidator.Impl;
 using AutoValidator.Tests.Models;
-using FluentAssertions;
+using Shouldly;
 using NUnit.Framework;
 
 namespace AutoValidator.Tests
@@ -25,7 +25,7 @@ namespace AutoValidator.Tests
             var result = _subject.IsEmailAddress(string.Empty);
 
             // assert
-            result.Should().BeFalse();
+            result.ShouldBeFalse();
         }
 
 
@@ -39,7 +39,7 @@ namespace AutoValidator.Tests
             var result = _subject.IsEmailAddress("test@test.com");
 
             // assert
-            result.Should().BeTrue();
+            result.ShouldBeTrue();
         }
 
         [Test]
@@ -52,7 +52,7 @@ namespace AutoValidator.Tests
             var result = _subject.NotNullOrEmpty(null);
 
             // assert
-            result.Should().BeFalse();
+            result.ShouldBeFalse();
         }
 
         [Test]
@@ -65,7 +65,7 @@ namespace AutoValidator.Tests
             var result = _subject.NotNullOrEmpty(string.Empty);
 
             // assert
-            result.Should().BeFalse();
+            result.ShouldBeFalse();
         }
 
         [Test]
@@ -78,7 +78,7 @@ namespace AutoValidator.Tests
             var result = _subject.NotNullOrEmpty(" ");
 
             // assert
-            result.Should().BeFalse();
+            result.ShouldBeFalse();
         }
 
         [Test]
@@ -91,7 +91,7 @@ namespace AutoValidator.Tests
             var result = _subject.NotNullOrEmpty("123");
 
             // assert
-            result.Should().BeTrue();
+            result.ShouldBeTrue();
         }
 
         [Test]
@@ -104,7 +104,7 @@ namespace AutoValidator.Tests
             var result = _subject.MaxLength("test", 3);
 
             // assert
-            result.Should().BeFalse();
+            result.ShouldBeFalse();
         }
 
         [Test]
@@ -117,7 +117,7 @@ namespace AutoValidator.Tests
             var result = _subject.MinLength("ab", 3);
 
             // assert
-            result.Should().BeFalse();
+            result.ShouldBeFalse();
         }
 
         [Test]
@@ -130,7 +130,7 @@ namespace AutoValidator.Tests
             var result = _subject.MinLength("abc", 3);
 
             // assert
-            result.Should().BeTrue();
+            result.ShouldBeTrue();
         }
 
         [Test]
@@ -143,7 +143,7 @@ namespace AutoValidator.Tests
             var result = _subject.MinValue(2, 3);
 
             // assert
-            result.Should().BeFalse();
+            result.ShouldBeFalse();
         }
 
         [Test]
@@ -156,7 +156,7 @@ namespace AutoValidator.Tests
             var result = _subject.MinValue(3, 3);
 
             // assert
-            result.Should().BeTrue();
+            result.ShouldBeTrue();
         }
 
         [Test]
@@ -169,7 +169,7 @@ namespace AutoValidator.Tests
             var result = _subject.MinValue(4, 3);
 
             // assert
-            result.Should().BeTrue();
+            result.ShouldBeTrue();
         }
 
         [Test]
@@ -182,7 +182,7 @@ namespace AutoValidator.Tests
             var result = _subject.Ignore();
 
             // assert
-            result.Should().BeTrue();
+            result.ShouldBeTrue();
         }
 
         [Test]
@@ -195,7 +195,7 @@ namespace AutoValidator.Tests
             var result = _subject.IsNotNull(val);
 
             // assert
-            result.Should().BeFalse();
+            result.ShouldBeFalse();
         }
 
         [Test]
@@ -208,7 +208,7 @@ namespace AutoValidator.Tests
             var result = _subject.IsNotNull(val);
 
             // assert
-            result.Should().BeTrue();
+            result.ShouldBeTrue();
         }
 
         [Test]
@@ -221,7 +221,7 @@ namespace AutoValidator.Tests
             var result = _subject.IsNotNull(val);
 
             // assert
-            result.Should().BeFalse();
+            result.ShouldBeFalse();
         }
 
         [Test]
@@ -234,7 +234,7 @@ namespace AutoValidator.Tests
             var result = _subject.IsNotNull(val);
 
             // assert
-            result.Should().BeTrue();
+            result.ShouldBeTrue();
         }
 
         [Test]
@@ -247,7 +247,7 @@ namespace AutoValidator.Tests
             var result = _subject.IsNotNull(val);
 
             // assert
-            result.Should().BeFalse();
+            result.ShouldBeFalse();
         }
 
         [Test]
@@ -260,7 +260,7 @@ namespace AutoValidator.Tests
             var result = _subject.IsNotNull(val);
 
             // assert
-            result.Should().BeTrue();
+            result.ShouldBeTrue();
         }
     }
 }

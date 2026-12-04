@@ -3,7 +3,7 @@ using AutoValidator.Impl;
 using AutoValidator.Interfaces;
 using AutoValidator.Models;
 using AutoValidator.Tests.Models;
-using FluentAssertions;
+using Shouldly;
 using NUnit.Framework;
 
 namespace AutoValidator.Tests
@@ -43,8 +43,8 @@ namespace AutoValidator.Tests
             var result = _validator.Validate(model);
 
             // assert
-            result.Success.Should().BeTrue();
-            result.Errors.Count.Should().Be(0);
+            result.Success.ShouldBeTrue();
+            result.Errors.Count.ShouldBe(0);
         }
 
         [Test]
@@ -63,18 +63,18 @@ namespace AutoValidator.Tests
             var result = _validator.Validate(model);
 
             // assert
-            result.Success.Should().BeFalse();
-            result.Errors.Count.Should().Be(2);
+            result.Success.ShouldBeFalse();
+            result.Errors.Count.ShouldBe(2);
 
-            result.Errors.Should().ContainKey("Name");
+            result.Errors.ShouldContainKey("Name");
             var nameErrors = result.Errors["Name"];
-            nameErrors.Count.Should().Be(1);
-            nameErrors.Should().Contain(e => e == "Name can't be null or empty");
+            nameErrors.Count.ShouldBe(1);
+            nameErrors.ShouldContain(e => e == "Name can't be null or empty");
 
-            result.Errors.Should().ContainKey("Age");
+            result.Errors.ShouldContainKey("Age");
             var ageErrors = result.Errors["Age"];
-            ageErrors.Count.Should().Be(1);
-            ageErrors.Should().Contain(e => e == "Age should be at least 18");            
+            ageErrors.Count.ShouldBe(1);
+            ageErrors.ShouldContain(e => e == "Age should be at least 18");            
         }
 
         [Test]
@@ -94,18 +94,18 @@ namespace AutoValidator.Tests
             var result = _validator.Validate(model);
 
             // assert
-            result.Success.Should().BeFalse();
-            result.Errors.Count.Should().Be(2);
+            result.Success.ShouldBeFalse();
+            result.Errors.Count.ShouldBe(2);
 
-            result.Errors.Should().ContainKey("name");
+            result.Errors.ShouldContainKey("name");
             var nameErrors = result.Errors["name"];
-            nameErrors.Count.Should().Be(1);
-            nameErrors.Should().Contain(e => e == "Name can't be null or empty");
+            nameErrors.Count.ShouldBe(1);
+            nameErrors.ShouldContain(e => e == "Name can't be null or empty");
 
-            result.Errors.Should().ContainKey("age");
+            result.Errors.ShouldContainKey("age");
             var ageErrors = result.Errors["age"];
-            ageErrors.Count.Should().Be(1);
-            ageErrors.Should().Contain(e => e == "Age should be at least 18");
+            ageErrors.Count.ShouldBe(1);
+            ageErrors.ShouldContain(e => e == "Age should be at least 18");
         }
 
         [Test]
@@ -128,13 +128,13 @@ namespace AutoValidator.Tests
             var result = _validator.Validate(model);
 
             // assert
-            result.Success.Should().BeFalse();
+            result.Success.ShouldBeFalse();
 
-            result.Errors.Should().ContainKey("Name");
+            result.Errors.ShouldContainKey("Name");
             var nameErrors = result.Errors["Name"];
-            nameErrors.Count.Should().Be(2);
-            nameErrors.Should().Contain(e => e == "Name must be at least 13");
-            nameErrors.Should().Contain(e => e == "Name should not be longer than 3");
+            nameErrors.Count.ShouldBe(2);
+            nameErrors.ShouldContain(e => e == "Name must be at least 13");
+            nameErrors.ShouldContain(e => e == "Name should not be longer than 3");
         }
 
         [Test]
@@ -155,7 +155,7 @@ namespace AutoValidator.Tests
             var result = _validator.Validate(model);
 
             // assert
-            result.Success.Should().BeTrue();
+            result.Success.ShouldBeTrue();
         }
 
         [Test]
@@ -175,11 +175,11 @@ namespace AutoValidator.Tests
             var result = _validator.Validate(model);
 
             // assert
-            result.Success.Should().BeFalse();
-            result.Errors.Should().ContainKey("Age");
+            result.Success.ShouldBeFalse();
+            result.Errors.ShouldContainKey("Age");
             var nameErrors = result.Errors["Age"];
-            nameErrors.Count.Should().Be(1);
-            nameErrors.Should().Contain(e => e == "Age should be at least 11");
+            nameErrors.Count.ShouldBe(1);
+            nameErrors.ShouldContain(e => e == "Age should be at least 11");
         }
 
         [Test]
@@ -199,7 +199,7 @@ namespace AutoValidator.Tests
             var result = _validator.Validate(model);
 
             // assert
-            result.Success.Should().BeTrue();
+            result.Success.ShouldBeTrue();
         }
 
         [Test]
@@ -219,11 +219,11 @@ namespace AutoValidator.Tests
             var result = _validator.Validate(model);
 
             // assert
-            result.Success.Should().BeFalse();
-            result.Errors.Should().ContainKey("Age");
+            result.Success.ShouldBeFalse();
+            result.Errors.ShouldContainKey("Age");
             var nameErrors = result.Errors["Age"];
-            nameErrors.Count.Should().Be(1);
-            nameErrors.Should().Contain(e => e == "Age should be at least 5");
+            nameErrors.Count.ShouldBe(1);
+            nameErrors.ShouldContain(e => e == "Age should be at least 5");
         }
 
         [Test]
@@ -243,11 +243,11 @@ namespace AutoValidator.Tests
             var result = validator.Validate(model);
 
             // assert
-            result.Success.Should().BeFalse();
-            result.Errors.Should().ContainKey("Number");
+            result.Success.ShouldBeFalse();
+            result.Errors.ShouldContainKey("Number");
             var numErrors = result.Errors["Number"];
-            numErrors.Count.Should().Be(1);
-            numErrors.Should().Contain(e => e == "Number should be at least 16");
+            numErrors.Count.ShouldBe(1);
+            numErrors.ShouldContain(e => e == "Number should be at least 16");
         }
 
         [Test]
@@ -268,9 +268,9 @@ namespace AutoValidator.Tests
             var result = validator.Validate(model);
 
             // assert
-            result.Success.Should().BeFalse();
-            result.Errors.Should().ContainKey("EmailAddress");
-            result.Errors["EmailAddress"].Should().Contain("jon.hawkins is not a valid email address");
+            result.Success.ShouldBeFalse();
+            result.Errors.ShouldContainKey("EmailAddress");
+            result.Errors["EmailAddress"].ShouldContain("jon.hawkins is not a valid email address");
         }
 
         [Test]
@@ -288,15 +288,15 @@ namespace AutoValidator.Tests
             var result = validator.Validate(model);
 
             // assert
-            result.Success.Should().BeFalse();
-            result.Errors.Should().ContainKey("EmailAddress");
-            result.Errors["EmailAddress"].Should().Contain("EmailAddress Is Null");
+            result.Success.ShouldBeFalse();
+            result.Errors.ShouldContainKey("EmailAddress");
+            result.Errors["EmailAddress"].ShouldContain("EmailAddress Is Null");
 
-            result.Errors.Should().ContainKey("AreYouHappy");
-            result.Errors["AreYouHappy"].Should().Contain("AreYouHappy Is Null");
+            result.Errors.ShouldContainKey("AreYouHappy");
+            result.Errors["AreYouHappy"].ShouldContain("AreYouHappy Is Null");
 
-            result.Errors.Should().ContainKey("Number");
-            result.Errors["Number"].Should().Contain("Number Is Null");
+            result.Errors.ShouldContainKey("Number");
+            result.Errors["Number"].ShouldContain("Number Is Null");
         }
 
         [Test]
@@ -320,7 +320,7 @@ namespace AutoValidator.Tests
             var result = validator.Validate(model);
 
             // assert
-            result.Success.Should().BeTrue();
+            result.Success.ShouldBeTrue();
         }
     }
 }

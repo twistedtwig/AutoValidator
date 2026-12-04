@@ -2,7 +2,7 @@
 using AutoValidator.Impl;
 using AutoValidator.Models;
 using AutoValidator.Tests.Models;
-using FluentAssertions;
+using Shouldly;
 using NUnit.Framework;
 
 namespace AutoValidator.Tests
@@ -40,131 +40,131 @@ namespace AutoValidator.Tests
             var result = expression.Validate(model, _settings);
 
             // assert
-            result.Should().NotBeNull();
-            result.Success.Should().BeTrue();
-            result.Errors.Count.Should().Be(0);
+            result.ShouldNotBeNull();
+            result.Success.ShouldBeTrue();
+            result.Errors.Count.ShouldBe(0);
         }
 
-//        [Test]
-//        public void Custom_Mapping_invalid_Email()
-//        {
-//            // arrange
-//            var model = new Model2
-//            {
-//                EmailAddress = "jontest.com",
-//                Number = 21,
-//                Category = "dev"
-//            };
-//
-//            var expression = new MappingExpression<Model2>();
-//            expression
-//                .ForMember(m => m.Category, cat => !string.IsNullOrWhiteSpace(cat))
-//                .ForMember(m => m.EmailAddress, email => email.Contains("@"))
-//                .ForMember(m => m.Number, num => num >= 18);
-//
-//            // act
-//            var result = expression.Validate(model, _settings);
-//
-//            // assert
-//            result.Should().NotBeNull();
-//            result.Success.Should().BeFalse();
-//            result.Errors.Count.Should().Be(1);
-//
-//            result.Errors.Should().ContainKey("EmailAddress");
-//            var emailError = result.Errors["EmailAddress"];
-//            emailError.Count.Should().Be(1);
-//            emailError.Should().Contain(e => e == "m => m.EmailAddress did not pass validation");
-//        }
+        [Test]
+        public void Custom_Mapping_invalid_Email()
+        {
+            // arrange
+            var model = new Model2
+            {
+                EmailAddress = "jontest.com",
+                Number = 21,
+                Category = "dev"
+            };
 
-//        [Test]
-//        public void Custom_Mapping_invalid_Email_And_Number()
-//        {
-//            // arrange
-//            var model = new Model2
-//            {
-//                EmailAddress = "jontest.com",
-//                Number = 2,
-//                Category = "dev"
-//            };
-//
-//            var expression = new MappingExpression<Model2>();
-//            expression
-//                .ForMember(m => m.Category, cat => !string.IsNullOrWhiteSpace(cat))
-//                .ForMember(m => m.EmailAddress, email => email.Contains("@"))
-//                .ForMember(m => m.Number, num => num >= 18);
-//
-//            // act
-//            var result = expression.Validate(model, _settings);
-//
-//            // assert
-//            result.Should().NotBeNull();
-//            result.Success.Should().BeFalse();
-//            result.Errors.Count.Should().Be(2);
-//
-//            result.Errors.Should().ContainKey("EmailAddress");
-//            var emailErrors = result.Errors["EmailAddress"];
-//            emailErrors.Count.Should().Be(1);
-//            emailErrors.Should().Contain(e => e == "m => m.EmailAddress did not pass validation");
-//
-//            result.Errors.Should().ContainKey("Number");
-//            var numberErrors = result.Errors["Number"];
-//            numberErrors.Count.Should().Be(1);
-//            numberErrors.Should().Contain(e => e == "m => m.Number did not pass validation");
-//        }
+            var expression = new MappingExpression<Model2>();
+            expression
+                .ForMember(m => m.Category, cat => !string.IsNullOrWhiteSpace(cat))
+                .ForMember(m => m.EmailAddress, email => email.Contains("@"))
+                .ForMember(m => m.Number, num => num >= 18);
 
-//        [Test]
-//        public void Custom_Mapping_Can_Be_ReUsed()
-//        {
-//            // arrange
-//            var model1 = new Model2
-//            {
-//                EmailAddress = "jon@test.com",
-//                Number = 21,
-//                Category = "dev"
-//            };
-//            
-//            // arrange
-//            var model2 = new Model2
-//            {
-//                EmailAddress = "jontest.com",
-//                Number = 2,
-//                Category = "dev"
-//            };
-//
-//            var expression = new MappingExpression<Model2>();
-//            expression
-//                .ForMember(m => m.Category, cat => !string.IsNullOrWhiteSpace(cat))
-//                .ForMember(m => m.EmailAddress, email => email.Contains("@"))
-//                .ForMember(m => m.Number, num => num >= 18);
-//
-//            // act
-//            var result1 = expression.Validate(model1);
-//            var result2 = expression.Validate(model2);
-//            var result3 = expression.Validate(model1);
-//
-//            // assert
-//            result1.Should().NotBeNull();
-//            result1.Success.Should().BeTrue();
-//            result1.Errors.Count.Should().Be(0);
-//
-//            result2.Should().NotBeNull();
-//            result2.Success.Should().BeFalse();
-//            result2.Errors.Count.Should().Be(2);
-//
-//            result2.Errors.Should().ContainKey("EmailAddress");
-//            var emailErrors = result2.Errors["EmailAddress"];
-//            emailErrors.Count.Should().Be(1);
-//            emailErrors.Should().Contain(e => e == "m => m.EmailAddress did not pass validation");
-//
-//            result2.Errors.Should().ContainKey("Number");
-//            var numberErrors = result2.Errors["Number"];
-//            numberErrors.Count.Should().Be(1);
-//            numberErrors.Should().Contain(e => e == "m => m.Number did not pass validation");
-//
-//            result3.Should().NotBeNull();
-//            result3.Success.Should().BeTrue();
-//            result3.Errors.Count.Should().Be(0);
-//        }
+            // act
+            var result = expression.Validate(model, _settings);
+
+            // assert
+            result.ShouldNotBeNull();
+            result.Success.ShouldBeFalse();
+            result.Errors.Count.ShouldBe(1);
+
+            result.Errors.ShouldContainKey("EmailAddress");
+            var emailError = result.Errors["EmailAddress"];
+            emailError.Count.ShouldBe(1);
+            emailError.ShouldContain(e => e == "EmailAddress did not pass validation");
+        }
+
+        [Test]
+        public void Custom_Mapping_invalid_Email_And_Number()
+        {
+            // arrange
+            var model = new Model2
+            {
+                EmailAddress = "jontest.com",
+                Number = 2,
+                Category = "dev"
+            };
+
+            var expression = new MappingExpression<Model2>();
+            expression
+                .ForMember(m => m.Category, cat => !string.IsNullOrWhiteSpace(cat))
+                .ForMember(m => m.EmailAddress, email => email.Contains("@"))
+                .ForMember(m => m.Number, num => num >= 18);
+
+            // act
+            var result = expression.Validate(model, _settings);
+
+            // assert
+            result.ShouldNotBeNull();
+            result.Success.ShouldBeFalse();
+            result.Errors.Count.ShouldBe(2);
+
+            result.Errors.ShouldContainKey("EmailAddress");
+            var emailErrors = result.Errors["EmailAddress"];
+            emailErrors.Count.ShouldBe(1);
+            emailErrors.ShouldContain(e => e == "EmailAddress did not pass validation");
+
+            result.Errors.ShouldContainKey("Number");
+            var numberErrors = result.Errors["Number"];
+            numberErrors.Count.ShouldBe(1);
+            numberErrors.ShouldContain(e => e == "Number did not pass validation");
+        }
+
+        [Test]
+        public void Custom_Mapping_Can_Be_ReUsed()
+        {
+            // arrange
+            var model1 = new Model2
+            {
+                EmailAddress = "jon@test.com",
+                Number = 21,
+                Category = "dev"
+            };
+            
+            // arrange
+            var model2 = new Model2
+            {
+                EmailAddress = "jontest.com",
+                Number = 2,
+                Category = "dev"
+            };
+
+            var expression = new MappingExpression<Model2>();
+            expression
+                .ForMember(m => m.Category, cat => !string.IsNullOrWhiteSpace(cat))
+                .ForMember(m => m.EmailAddress, email => email.Contains("@"))
+                .ForMember(m => m.Number, num => num >= 18);
+
+            // act
+            var result1 = expression.Validate(model1, _settings);
+            var result2 = expression.Validate(model2, _settings);
+            var result3 = expression.Validate(model1, _settings);
+
+            // assert
+            result1.ShouldNotBeNull();
+            result1.Success.ShouldBeTrue();
+            result1.Errors.Count.ShouldBe(0);
+
+            result2.ShouldNotBeNull();
+            result2.Success.ShouldBeFalse();
+            result2.Errors.Count.ShouldBe(2);
+
+            result2.Errors.ShouldContainKey("EmailAddress");
+            var emailErrors = result2.Errors["EmailAddress"];
+            emailErrors.Count.ShouldBe(1);
+            emailErrors.ShouldContain(e => e == "EmailAddress did not pass validation");
+
+            result2.Errors.ShouldContainKey("Number");
+            var numberErrors = result2.Errors["Number"];
+            numberErrors.Count.ShouldBe(1);
+            numberErrors.ShouldContain(e => e == "Number did not pass validation");
+
+            result3.ShouldNotBeNull();
+            result3.Success.ShouldBeTrue();
+            result3.Errors.Count.ShouldBe(0);
+        }
 
 
         [Test]
@@ -186,8 +186,8 @@ namespace AutoValidator.Tests
             var result = expression.Validate(model, _settings);
 
             // assert
-            result.Success.Should().BeTrue();
-            result.Errors.Count.Should().Be(0);
+            result.Success.ShouldBeTrue();
+            result.Errors.Count.ShouldBe(0);
         }
 
         [Test]
@@ -209,8 +209,8 @@ namespace AutoValidator.Tests
             var result = expression.Validate(model, _settings);
 
             // assert
-            result.Success.Should().BeTrue();
-            result.Errors.Count.Should().Be(0);
+            result.Success.ShouldBeTrue();
+            result.Errors.Count.ShouldBe(0);
         }
 
         [Test]
@@ -232,10 +232,10 @@ namespace AutoValidator.Tests
             var result = expression.Validate(model, _settings);
 
             // assert
-            result.Errors.Should().ContainKey("Name");
+            result.Errors.ShouldContainKey("Name");
             var nameErrors = result.Errors["Name"];
-            nameErrors.Count.Should().Be(1);
-            nameErrors.Should().Contain(e => e == "Name should not be longer than 3");
+            nameErrors.Count.ShouldBe(1);
+            nameErrors.ShouldContain(e => e == "Name should not be longer than 3");
         }
 
         [Test]
@@ -257,10 +257,10 @@ namespace AutoValidator.Tests
             var result = expression.Validate(model, _settings);
 
             // assert
-            result.Errors.Should().ContainKey("Name");
+            result.Errors.ShouldContainKey("Name");
             var nameErrors = result.Errors["Name"];
-            nameErrors.Count.Should().Be(1);
-            nameErrors.Should().Contain(e => e == "3 custom error Name Jon Hawkins");
+            nameErrors.Count.ShouldBe(1);
+            nameErrors.ShouldContain(e => e == "3 custom error Name Jon Hawkins");
         }
 
         [Test]
@@ -281,10 +281,10 @@ namespace AutoValidator.Tests
             var result = expression.Validate(model, _settings);
 
             // assert
-            result.Errors.Should().ContainKey("Name");
+            result.Errors.ShouldContainKey("Name");
             var nameErrors = result.Errors["Name"];
-            nameErrors.Count.Should().Be(1);
-            nameErrors.Should().Contain(e => e == "Name must be at least 4444");
+            nameErrors.Count.ShouldBe(1);
+            nameErrors.ShouldContain(e => e == "Name must be at least 4444");
         }
 
         [Test]
@@ -305,10 +305,10 @@ namespace AutoValidator.Tests
             var result = expression.Validate(model, _settings);
 
             // assert
-            result.Errors.Should().ContainKey("Name");
+            result.Errors.ShouldContainKey("Name");
             var nameErrors = result.Errors["Name"];
-            nameErrors.Count.Should().Be(1);
-            nameErrors.Should().Contain(e => e == "4444 - Name - Jon Hawkins");
+            nameErrors.Count.ShouldBe(1);
+            nameErrors.ShouldContain(e => e == "4444 - Name - Jon Hawkins");
         }
 
         [Test]
@@ -329,7 +329,7 @@ namespace AutoValidator.Tests
             var result = expression.Validate(model, _settings);
 
             // assert
-            result.Success.Should().BeTrue();
+            result.Success.ShouldBeTrue();
         }
 
         [Test]
@@ -350,7 +350,7 @@ namespace AutoValidator.Tests
             var result = expression.Validate(model, _settings);
 
             // assert
-            result.Success.Should().BeTrue();
+            result.Success.ShouldBeTrue();
         }
 
         [Test]
@@ -368,10 +368,10 @@ namespace AutoValidator.Tests
             var result = expression.Validate(model, _settings);
 
             // assert
-            result.Errors.Should().ContainKey("Name");
+            result.Errors.ShouldContainKey("Name");
             var nameErrors = result.Errors["Name"];
-            nameErrors.Count.Should().Be(1);
-            nameErrors.Should().Contain(e => e == "Name can't be null or empty");
+            nameErrors.Count.ShouldBe(1);
+            nameErrors.ShouldContain(e => e == "Name can't be null or empty");
         }
 
         [Test]
@@ -389,10 +389,10 @@ namespace AutoValidator.Tests
             var result = expression.Validate(model, _settings);
 
             // assert
-            result.Errors.Should().ContainKey("Name");
+            result.Errors.ShouldContainKey("Name");
             var nameErrors = result.Errors["Name"];
-            nameErrors.Count.Should().Be(1);
-            nameErrors.Should().Contain(e => e == "Test Name Test");
+            nameErrors.Count.ShouldBe(1);
+            nameErrors.ShouldContain(e => e == "Test Name Test");
         }
 
         [Test]
@@ -410,7 +410,7 @@ namespace AutoValidator.Tests
             var result = expression.Validate(model, _settings);
 
             // assert
-            result.Success.Should().BeTrue();
+            result.Success.ShouldBeTrue();
         }
 
         [Test]
@@ -428,11 +428,11 @@ namespace AutoValidator.Tests
             var result = expression.Validate(model, _settings);
 
             // assert
-            result.Success.Should().BeFalse();
-            result.Errors.Should().ContainKey("Name");
+            result.Success.ShouldBeFalse();
+            result.Errors.ShouldContainKey("Name");
             var nameErrors = result.Errors["Name"];
-            nameErrors.Count.Should().Be(1);
-            nameErrors.Should().Contain(e => e == "Invalid Email");
+            nameErrors.Count.ShouldBe(1);
+            nameErrors.ShouldContain(e => e == "Invalid Email");
         }
 
         [Test]
@@ -450,11 +450,11 @@ namespace AutoValidator.Tests
             var result = expression.Validate(model, _settings);
 
             // assert
-            result.Success.Should().BeFalse();
-            result.Errors.Should().ContainKey("Name");
+            result.Success.ShouldBeFalse();
+            result.Errors.ShouldContainKey("Name");
             var nameErrors = result.Errors["Name"];
-            nameErrors.Count.Should().Be(1);
-            nameErrors.Should().Contain(e => e == "Name != email 'a.com'");
+            nameErrors.Count.ShouldBe(1);
+            nameErrors.ShouldContain(e => e == "Name != email 'a.com'");
         }
 
         [Test]
@@ -471,7 +471,7 @@ namespace AutoValidator.Tests
             var result = expression.Validate(model, _settings);
 
             // assert
-            result.Success.Should().BeTrue();
+            result.Success.ShouldBeTrue();
         }
 
         [Test]
@@ -487,11 +487,11 @@ namespace AutoValidator.Tests
             var result = expression.Validate(model, _settings);
 
             // assert
-            result.Success.Should().BeFalse();
-            result.Errors.Should().ContainKey("Number");
+            result.Success.ShouldBeFalse();
+            result.Errors.ShouldContainKey("Number");
             var errors = result.Errors["Number"];
-            errors.Count.Should().Be(1);
-            errors.Should().Contain(e => e == "Number should be at least 11");
+            errors.Count.ShouldBe(1);
+            errors.ShouldContain(e => e == "Number should be at least 11");
         }
 
         [Test]
@@ -507,7 +507,7 @@ namespace AutoValidator.Tests
             var result = expression.Validate(model, _settings);
 
             // assert
-            result.Success.Should().BeTrue();
+            result.Success.ShouldBeTrue();
         }
 
         [Test]
@@ -523,7 +523,7 @@ namespace AutoValidator.Tests
             var result = expression.Validate(model, _settings);
 
             // assert
-            result.Success.Should().BeTrue();
+            result.Success.ShouldBeTrue();
         }
 
         [Test]
@@ -539,11 +539,11 @@ namespace AutoValidator.Tests
             var result = expression.Validate(model, _settings);
 
             // assert
-            result.Success.Should().BeFalse();
-            result.Errors.Should().ContainKey("Number");
+            result.Success.ShouldBeFalse();
+            result.Errors.ShouldContainKey("Number");
             var nameErrors = result.Errors["Number"];
-            nameErrors.Count.Should().Be(1);
-            nameErrors.Should().Contain(e => e == "Test 11 should be more than Number 10");
+            nameErrors.Count.ShouldBe(1);
+            nameErrors.ShouldContain(e => e == "Test 11 should be more than Number 10");
         }
 
         [Test]
@@ -561,38 +561,38 @@ namespace AutoValidator.Tests
             var result = expression.Validate(model, _settings);
 
             // assert
-            result.Success.Should().BeFalse();
-            result.Errors.Should().ContainKey("number");
+            result.Success.ShouldBeFalse();
+            result.Errors.ShouldContainKey("number");
             var nameErrors = result.Errors["number"];
-            nameErrors.Count.Should().Be(1);
-            nameErrors.Should().Contain(e => e == "Test 11 should be more than Number 10");
+            nameErrors.Count.ShouldBe(1);
+            nameErrors.ShouldContain(e => e == "Test 11 should be more than Number 10");
         }
 
-        //        [Test]
-        //
-        //        public void Custom_Can_Pass_Object_In_To_Be_Validated()
-        //        {
-        //            // arrange
-        //            var model = new Model2
-        //            {
-        //                EmailAddress = "jon@test.com",
-        //                Number = 3,
-        //                Category = "cat1"
-        //            };
-        //
-        //            var expression = new MappingExpression<Model2>();
-        //            expression.ForMember(x => x.Number, (num, obj) => num > obj.Category.Length, "{0} number should be greater than the length of Cat");
-        //
-        //            // act
-        //            var result = expression.Validate(model, _settings);
-        //
-        //            // assert
-        //            result.Success.Should().BeFalse();
-        //            result.Errors.Should().ContainKey("Number");
-        //            var nameErrors = result.Errors["Number"];
-        //            nameErrors.Count.Should().Be(1);
-        //            nameErrors.Should().Contain(e => e == "8 number should be greater than the length of Cat");
-        //        }
+        [Test]
+
+        public void Custom_Can_Pass_Object_In_To_Be_Validated()
+        {
+            // arrange
+            var model = new Model2
+            {
+                EmailAddress = "jon@test.com",
+                Number = 3,
+                Category = "cat1"
+            };
+
+            var expression = new MappingExpression<Model2>();
+            expression.ForMember(x => x.Number, (num, obj) => num > obj.Category.Length, "{1} {0} should be greater than the length of Category");
+
+            // act
+            var result = expression.Validate(model, _settings);
+
+            // assert
+            result.Success.ShouldBeFalse();
+            result.Errors.ShouldContainKey("Number");
+            var nameErrors = result.Errors["Number"];
+            nameErrors.Count.ShouldBe(1);
+            nameErrors.ShouldContain(e => e == "3 Number should be greater than the length of Category");
+        }
 
     }
 }

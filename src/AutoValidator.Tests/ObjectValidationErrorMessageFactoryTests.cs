@@ -1,110 +1,79 @@
-﻿using System;
+using System;
 using System.Linq.Expressions;
 using AutoValidator.Impl;
-using AutoValidator.Interfaces;
 using AutoValidator.Tests.Models;
-using FluentAssertions;
 using NUnit.Framework;
+using Shouldly;
 
 namespace AutoValidator.Tests
 {
     [TestFixture]
     public class ObjectValidatorErrorMessageFactoryTests
     {
-//        [Test]
-//        public void Get_IValidatorExpression_IsEmailAddress()
-//        {
-//            // arrange
-//            var factory = new ObjectValidatorErrorMessageFactory<Model3, string>();
-//            factory.SetPropName("email");
-//            factory.SetErrorFormat("{0} this is bad {1}");
-//            Expression<Func<string, bool>> exp = (email) => email.Length > 5;
-//            factory.SetupExpression(exp);
-//
-//            var model = new Model3 { EmailAddress = "jon@email.com" };
-//
-//            // act
-//            var result = factory.Invoke(model);
-//
-//            // assert
-//            result.Item1.Should().Be("lets see");
-//            result.Item2.Count.Should().Be(2);
-//        }
+        [Test]
+        public void Invoke_GivenMemberExpression_ReturnsFormatAndPropertyName()
+        {
+            // arrange
+            var factory = new ObjectValidatorErrorMessageFactory<Model3, string>();
+            factory.SetPropName("EmailAddress");
+            factory.SetErrorFormat("{0} is not valid");
+            Expression<Func<string, bool>> expression = email => email.Length > 5;
+            factory.SetupExpression(expression);
 
-//        [Test]
-//
-//        public void Get_IValidatorExpression_NotNullOrEmpty()
-//        {
-//            // arrange
-//            var factory = new ObjectValidatorErrorMessageFactory<Model3, string>();
-//            factory.SetPropName("email");
-//            Expression<Func<string, IValidatorExpression, bool>> exp = (email, validator) => validator.NotNullOrEmpty(email, null);
-//            factory.SetupExpression(exp);
-//
-//            var model = new Model3 { EmailAddress = "jon@email.com" };
-//
-//            // act
-//            Action action = () => factory.Invoke(model);
-//
-//            // assert
-//            action.Should().NotThrow();
-//        }
-//
-//        [Test]
-//
-//        public void Get_IValidatorExpression_MinLength()
-//        {
-//            // arrange
-//            var factory = new ObjectValidatorErrorMessageFactory<Model3, string>();
-//            factory.SetPropName("email");
-//            Expression<Func<string, IValidatorExpression, bool>> exp = (email, validator) => validator.MinLength(email, 3, null);
-//            factory.SetupExpression(exp);
-//
-//            var model = new Model3 { EmailAddress = "jon@email.com" };
-//
-//            // act
-//            Action action = () => factory.Invoke(model);
-//
-//            // assert
-//            action.Should().NotThrow();
-//        }
+            // act
+            var result = factory.Invoke(new Model3 { EmailAddress = "a" });
 
-//        [Test]
-//
-//        public void Get_IValidatorExpression_MaxLength()
-//        {
-//            // arrange
-//            var factory = new ObjectValidatorErrorMessageFactory<Model3, string>();
-//            factory.SetPropName("email");
-//            Expression<Func<string, IValidatorExpression, bool>> exp = (email, validator) => validator.MaxLength(email, 99, null);
-//            factory.SetupExpression(exp);
-//
-//            var model = new Model3 { EmailAddress = "jon@email.com" };
-//
-//            // act
-//            Action action = () => factory.Invoke(model);
-//
-//            // assert
-//            action.Should().NotThrow();
-//        }
-//
-//        [Test]
-//
-//        public void Get_IValidatorExpression_MinValue()
-//        {
-//            // arrange
-//            var factory = new ObjectValidatorErrorMessageFactory<Model3, int>();
-//            factory.SetPropName("Number");
-//            Expression<Func<int, IValidatorExpression, bool>> exp = (number, validator) => validator.MinValue(number, 18, null);
-//            factory.SetupExpression(exp);
-//
-//            var model = new Model3 { Number = 23 };
-//
-//            // act
-//            Action action = () => factory.Invoke(model);
-//
-//            // assert
-//            action.Should().NotThrow();
-//        }        
+            // assert
+            result.Item1.ShouldBe("{0} is not valid");
+            result.Item2.ShouldBe(new object[] { "EmailAddress" });
+        }
+
+        [Test]
+        public void Invoke_GivenObjectMemberExpression_ReturnsFormatAndPropertyName()
+        {
+            // arrange
+            var factory = new ObjectValidatorErrorMessageFactory<Model3, int>();
+            factory.SetPropName("Number");
+            factory.SetErrorFormat("{0} must exceed category length");
+            Expression<Func<int, Model3, bool>> expression = (number, model) => number > model.Category.Length;
+            factory.SetupExpression(expression);
+
+            // act
+            var result = factory.Invoke(new Model3 { Category = "abc", Number = 1 });
+
+            // assert
+            result.Item1.ShouldBe("{0} must exceed category length");
+            result.Item2.ShouldBe(new object[] { "Number" });
+        }
+
+        [Test]
+        public void Invoke_GivenNoExpression_ThrowsArgumentNullException()
+        {
+            // arrange
+            var factory = new ObjectValidatorErrorMessageFactory<Model3, int>();
+            factory.SetPropName("Number");
+            factory.SetErrorFormat("{0} is wrong");
+
+            // act
+            Action action = () => factory.Invoke(new Model3());
+
+            // assert
+            action.ShouldThrow<ArgumentNullException>();
+        }
+
+        [TestCase(null)]
+        [TestCase("")]
+        [TestCase(" ")]
+        public void SetErrorFormat_GivenBlankMessage_ThrowsArgumentNullException(string message)
+        {
+            // arrange
+            var factory = new ObjectValidatorErrorMessageFactory<Model3, int>();
+
+            // act
+            Action action = () => factory.SetErrorFormat(message);
+
+            // assert
+            action.ShouldThrow<ArgumentNullException>();
+        }
     }
 }

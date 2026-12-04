@@ -1,7 +1,7 @@
 ﻿using System;
 using AutoValidator.Impl;
 using AutoValidator.Tests.Models;
-using FluentAssertions;
+using Shouldly;
 using NUnit.Framework;
 
 namespace AutoValidator.Tests
@@ -31,7 +31,7 @@ namespace AutoValidator.Tests
             var v2 = _subject.Create();
 
             // assert
-            v1.Should().NotBeSameAs(v2);
+            v1.ShouldNotBeSameAs(v2);
         }
 
         [Test]
@@ -49,10 +49,10 @@ namespace AutoValidator.Tests
             var validator = _subject.Create<Model1>();
 
             // assert
-            validator.Should().NotBeNull();
+            validator.ShouldNotBeNull();
             var validationResult = validator.Validate(model);
-            validationResult.Should().NotBeNull();
-            validationResult.Success.Should().BeTrue();
+            validationResult.ShouldNotBeNull();
+            validationResult.Success.ShouldBeTrue();
         }
 
         [Test]
@@ -71,7 +71,7 @@ namespace AutoValidator.Tests
             Action action = () => _subject.Create<Model2>();
 
             // assert
-            action.Should().Throw<ArgumentNullException>().WithMessage("unmapped model requested");
+            action.ShouldThrow<ArgumentNullException>().Message.ShouldBe("unmapped model requested");
         }
     }
 }

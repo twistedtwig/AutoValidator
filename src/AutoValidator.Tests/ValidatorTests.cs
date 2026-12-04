@@ -2,7 +2,7 @@
 using AutoValidator.Impl;
 using AutoValidator.Models;
 using AutoValidator.Tests.Models;
-using FluentAssertions;
+using Shouldly;
 using NUnit.Framework;
 
 namespace AutoValidator.Tests
@@ -28,11 +28,11 @@ namespace AutoValidator.Tests
                 .Validate();
 
             // assert
-            result.Success.Should().BeFalse();
-            result.Errors.Should().ContainKey("email");
+            result.Success.ShouldBeFalse();
+            result.Errors.ShouldContainKey("email");
             var nameErrors = result.Errors["email"];
-            nameErrors.Count.Should().Be(1);
-            nameErrors.Should().Contain(e => e == "Invalid Email");
+            nameErrors.Count.ShouldBe(1);
+            nameErrors.ShouldContain(e => e == "Invalid Email");
         }
 
 
@@ -47,8 +47,8 @@ namespace AutoValidator.Tests
                 .Validate();
 
             // assert
-            result.Success.Should().BeTrue();
-            result.Errors.Keys.Count.Should().Be(0);
+            result.Success.ShouldBeTrue();
+            result.Errors.Keys.Count.ShouldBe(0);
         }
 
         [Test]
@@ -60,12 +60,12 @@ namespace AutoValidator.Tests
             var result = _subject.NotNullOrEmpty(null, "test").Validate();
 
             // assert
-            result.Success.Should().BeFalse();
+            result.Success.ShouldBeFalse();
 
-            result.Errors.Should().ContainKey("test");
+            result.Errors.ShouldContainKey("test");
             var errors = result.Errors["test"];
-            errors.Count.Should().Be(1);
-            errors.Should().Contain(e => e == "test can't be null or empty");
+            errors.Count.ShouldBe(1);
+            errors.ShouldContain(e => e == "test can't be null or empty");
         }
 
         [Test]
@@ -77,12 +77,12 @@ namespace AutoValidator.Tests
             var result = _subject.NotNullOrEmpty(string.Empty, "test").Validate();
 
             // assert
-            result.Success.Should().BeFalse();
+            result.Success.ShouldBeFalse();
 
-            result.Errors.Should().ContainKey("test");
+            result.Errors.ShouldContainKey("test");
             var errors = result.Errors["test"];
-            errors.Count.Should().Be(1);
-            errors.Should().Contain(e => e == "test can't be null or empty");
+            errors.Count.ShouldBe(1);
+            errors.ShouldContain(e => e == "test can't be null or empty");
         }
 
         [Test]
@@ -94,12 +94,12 @@ namespace AutoValidator.Tests
             var result = _subject.NotNullOrEmpty(" ", "test").Validate();
 
             // assert
-            result.Success.Should().BeFalse();
+            result.Success.ShouldBeFalse();
 
-            result.Errors.Should().ContainKey("test");
+            result.Errors.ShouldContainKey("test");
             var errors = result.Errors["test"];
-            errors.Count.Should().Be(1);
-            errors.Should().Contain(e => e == "test can't be null or empty");
+            errors.Count.ShouldBe(1);
+            errors.ShouldContain(e => e == "test can't be null or empty");
         }
         
         [Test]
@@ -113,8 +113,8 @@ namespace AutoValidator.Tests
                 .Validate();
 
             // assert
-            result.Success.Should().BeTrue();
-            result.Errors.Keys.Count.Should().Be(0);
+            result.Success.ShouldBeTrue();
+            result.Errors.Keys.Count.ShouldBe(0);
         }
 
         [Test]
@@ -129,17 +129,17 @@ namespace AutoValidator.Tests
                 .Validate();
 
             // assert
-            result.Success.Should().BeFalse();
+            result.Success.ShouldBeFalse();
 
-            result.Errors.Should().ContainKey("test");
+            result.Errors.ShouldContainKey("test");
             var testErrors = result.Errors["test"];
-            testErrors.Count.Should().Be(1);
-            testErrors.Should().Contain(e => e == "test can't be null or empty");
+            testErrors.Count.ShouldBe(1);
+            testErrors.ShouldContain(e => e == "test can't be null or empty");
 
-            result.Errors.Should().ContainKey("short");
+            result.Errors.ShouldContainKey("short");
             var errors = result.Errors["short"];
-            errors.Count.Should().Be(1);
-            errors.Should().Contain(e => e == "short should not be longer than 2");
+            errors.Count.ShouldBe(1);
+            errors.ShouldContain(e => e == "short should not be longer than 2");
         }
 
         [Test]
@@ -151,12 +151,12 @@ namespace AutoValidator.Tests
             var result = _subject.MaxLength("test", 3, "value").Validate();
 
             // assert
-            result.Success.Should().BeFalse();
+            result.Success.ShouldBeFalse();
 
-            result.Errors.Should().ContainKey("value");
+            result.Errors.ShouldContainKey("value");
             var errors = result.Errors["value"];
-            errors.Count.Should().Be(1);
-            errors.Should().Contain(e => e == "value should not be longer than 3");
+            errors.Count.ShouldBe(1);
+            errors.ShouldContain(e => e == "value should not be longer than 3");
         }
 
         [Test]
@@ -168,8 +168,8 @@ namespace AutoValidator.Tests
             var result = _subject.MaxLength("test", 4, "value").Validate();
 
             // assert
-            result.Success.Should().BeTrue();
-            result.Errors.Keys.Count.Should().Be(0);
+            result.Success.ShouldBeTrue();
+            result.Errors.Keys.Count.ShouldBe(0);
         }
 
         [Test]
@@ -181,12 +181,12 @@ namespace AutoValidator.Tests
             var result = _subject.MinLength("ab", 3, "test").Validate();
 
             // assert
-            result.Success.Should().BeFalse();
+            result.Success.ShouldBeFalse();
 
-            result.Errors.Should().ContainKey("test");
+            result.Errors.ShouldContainKey("test");
             var errors = result.Errors["test"];
-            errors.Count.Should().Be(1);
-            errors.Should().Contain(e => e == "test must be at least 3");
+            errors.Count.ShouldBe(1);
+            errors.ShouldContain(e => e == "test must be at least 3");
         }
 
         [Test]
@@ -198,7 +198,7 @@ namespace AutoValidator.Tests
             var result = _subject.MinLength("abc", 3, "test").Validate();
 
             // assert
-            result.Success.Should().BeTrue();
+            result.Success.ShouldBeTrue();
         }
 
         [Test]
@@ -210,12 +210,12 @@ namespace AutoValidator.Tests
             var result = _subject.MinValue(2, 3, "val").Validate();
 
             // assert
-            result.Success.Should().BeFalse();
+            result.Success.ShouldBeFalse();
 
-            result.Errors.Should().ContainKey("val");
+            result.Errors.ShouldContainKey("val");
             var errors = result.Errors["val"];
-            errors.Count.Should().Be(1);
-            errors.Should().Contain(e => e == "val should be at least 3");
+            errors.Count.ShouldBe(1);
+            errors.ShouldContain(e => e == "val should be at least 3");
         }
 
         [Test]
@@ -227,7 +227,7 @@ namespace AutoValidator.Tests
             var result = _subject.MinValue(3, 3, "val").Validate();
 
             // assert
-            result.Success.Should().BeTrue();
+            result.Success.ShouldBeTrue();
         }
 
         [Test]
@@ -239,7 +239,7 @@ namespace AutoValidator.Tests
             var result = _subject.MinValue(4, 3, "val").Validate();
 
             // assert
-            result.Success.Should().BeTrue();
+            result.Success.ShouldBeTrue();
         }
 
         [Test]
@@ -256,19 +256,19 @@ namespace AutoValidator.Tests
                 .Validate();
 
             // assert
-            result.Success.Should().BeFalse();
-            result.Errors.Should().ContainKey("Name");
-            result.Errors.Should().ContainKey("Test");
+            result.Success.ShouldBeFalse();
+            result.Errors.ShouldContainKey("Name");
+            result.Errors.ShouldContainKey("Test");
 
             var nameErrors = result.Errors["Name"];
             var testErrors = result.Errors["Test"];
 
-            nameErrors.Count.Should().Be(2);
-            nameErrors.Should().Contain(e => e == "Name must be at least 5");
-            nameErrors.Should().Contain(e => e == "Name should not be longer than 3");
+            nameErrors.Count.ShouldBe(2);
+            nameErrors.ShouldContain(e => e == "Name must be at least 5");
+            nameErrors.ShouldContain(e => e == "Name should not be longer than 3");
 
-            testErrors.Count.Should().Be(1);
-            testErrors.Should().Contain(e => e == "Test can't be null or empty");
+            testErrors.Count.ShouldBe(1);
+            testErrors.ShouldContain(e => e == "Test can't be null or empty");
         }
 
         [Test]
@@ -280,7 +280,7 @@ namespace AutoValidator.Tests
             var result = _subject.Custom(123, x => x < 500, "myProp", "{0} cust prop failed").Validate();
 
             // assert
-            result.Success.Should().BeTrue();
+            result.Success.ShouldBeTrue();
         }
 
         [Test]
@@ -292,8 +292,8 @@ namespace AutoValidator.Tests
             var result = _subject.Custom(123, x => x < 100, "myProp", "{0} cust prop failed").Validate();
 
             // assert
-            result.Success.Should().BeFalse();
-            result.Errors["myProp"].Should().Contain(e => e == "myProp cust prop failed");
+            result.Success.ShouldBeFalse();
+            result.Errors["myProp"].ShouldContain(e => e == "myProp cust prop failed");
         }
 
         [Test]
@@ -310,7 +310,7 @@ namespace AutoValidator.Tests
             var result = _subject.Custom(model, m => m.Age >= 18 && m.Name.StartsWith("Jon"), "myProp", "{0} cust prop failed").Validate();
 
             // assert
-            result.Success.Should().BeTrue();
+            result.Success.ShouldBeTrue();
         }
 
         [Test]
@@ -327,7 +327,7 @@ namespace AutoValidator.Tests
             var result = _subject.Custom(model, m => m.Age >= 18 && m.Name.StartsWith("Jon"), "myProp", "{0} cust prop failed").Validate();
 
             // assert
-            result.Success.Should().BeFalse();
+            result.Success.ShouldBeFalse();
         }
 
         [Test]
@@ -348,7 +348,7 @@ namespace AutoValidator.Tests
                 .Validate();
 
             // assert
-            result.Success.Should().BeTrue();
+            result.Success.ShouldBeTrue();
         }
 
         [Test]
@@ -364,9 +364,9 @@ namespace AutoValidator.Tests
             var result = _subject.IsEmailAddress(model.EmailAddress, "Email", "{1} is not a valid email address").Validate();
 
             // assert
-            result.Success.Should().BeFalse();
-            result.Errors.Keys.Should().Contain("Email");
-            result.Errors["Email"].Should().Contain("jon.hawkins is not a valid email address");
+            result.Success.ShouldBeFalse();
+            result.Errors.Keys.ShouldContain("Email");
+            result.Errors["Email"].ShouldContain("jon.hawkins is not a valid email address");
         }
 
         [Test]
@@ -385,9 +385,9 @@ namespace AutoValidator.Tests
             var result = _subject.IsNotNull(model.Number, "Number", "test").Validate();
 
             // assert
-            result.Success.Should().BeFalse();
-            result.Errors.Keys.Should().Contain("Number");
-            result.Errors["Number"].Should().Contain("test");
+            result.Success.ShouldBeFalse();
+            result.Errors.Keys.ShouldContain("Number");
+            result.Errors["Number"].ShouldContain("test");
         }
 
         [Test]
@@ -406,7 +406,7 @@ namespace AutoValidator.Tests
             var result = _subject.IsNotNull(model.Number, "Number", "test").Validate();
 
             // assert
-            result.Success.Should().BeTrue();
+            result.Success.ShouldBeTrue();
         }
 
         [Test]
@@ -425,9 +425,9 @@ namespace AutoValidator.Tests
             var result = _subject.IsNotNull(model.EmailAddress, "EmailAddress", "teste").Validate();
 
             // assert
-            result.Success.Should().BeFalse();
-            result.Errors.Keys.Should().Contain("EmailAddress");
-            result.Errors["EmailAddress"].Should().Contain("teste");
+            result.Success.ShouldBeFalse();
+            result.Errors.Keys.ShouldContain("EmailAddress");
+            result.Errors["EmailAddress"].ShouldContain("teste");
         }
 
         [Test]
@@ -446,7 +446,7 @@ namespace AutoValidator.Tests
             var result = _subject.IsNotNull(model.EmailAddress, "EmailAddress", "teste").Validate();
 
             // assert
-            result.Success.Should().BeTrue();
+            result.Success.ShouldBeTrue();
         }
 
         [Test]
@@ -465,9 +465,9 @@ namespace AutoValidator.Tests
             var result = _subject.IsNotNull(model.Model1, "Model1", "testm").Validate();
 
             // assert
-            result.Success.Should().BeFalse();
-            result.Errors.Keys.Should().Contain("Model1");
-            result.Errors["Model1"].Should().Contain("testm");
+            result.Success.ShouldBeFalse();
+            result.Errors.Keys.ShouldContain("Model1");
+            result.Errors["Model1"].ShouldContain("testm");
         }
 
         [Test]
@@ -486,7 +486,7 @@ namespace AutoValidator.Tests
             var result = _subject.IsNotNull(model.Model1, "Model1", "testm").Validate();
 
             // assert
-            result.Success.Should().BeTrue();
+            result.Success.ShouldBeTrue();
         }
 
 
@@ -503,9 +503,9 @@ namespace AutoValidator.Tests
             var result = _subject.Custom(model.EmailAddress, m => m.Length > 555, "Email", "{1} is not long enough").Validate();
 
             // assert
-            result.Success.Should().BeFalse();
-            result.Errors.Keys.Should().Contain("Email");
-            result.Errors["Email"].Should().Contain("jon.hawkins is not long enough");
+            result.Success.ShouldBeFalse();
+            result.Errors.Keys.ShouldContain("Email");
+            result.Errors["Email"].ShouldContain("jon.hawkins is not long enough");
         }
 
         [Test]
@@ -521,9 +521,9 @@ namespace AutoValidator.Tests
             var result = _subject.Custom(model, m => m.EmailAddress, email => email.Length > 555, "{1} is not long enough").Validate();
 
             // assert
-            result.Success.Should().BeFalse();
-            result.Errors.Keys.Should().Contain("EmailAddress");
-            result.Errors["EmailAddress"].Should().Contain("jon.hawkins is not long enough");
+            result.Success.ShouldBeFalse();
+            result.Errors.Keys.ShouldContain("EmailAddress");
+            result.Errors["EmailAddress"].ShouldContain("jon.hawkins is not long enough");
         }
 
         [Test]
@@ -546,9 +546,9 @@ namespace AutoValidator.Tests
             var result = _subject.Custom(model, m => m.EmailAddress, email => email.Length > 555, "{1} is not long enough").Validate();
 
             // assert
-            result.Success.Should().BeFalse();
-            result.Errors.Keys.Should().Contain("emailAddress");
-            result.Errors["emailAddress"].Should().Contain("jon.hawkins is not long enough");
+            result.Success.ShouldBeFalse();
+            result.Errors.Keys.ShouldContain("emailAddress");
+            result.Errors["emailAddress"].ShouldContain("jon.hawkins is not long enough");
         }
 
         [Test]
@@ -567,7 +567,7 @@ namespace AutoValidator.Tests
             var result = _subject.Custom(model, m => m.Number, num => num.HasValue, "{1} it is null").Validate();
 
             // assert
-            result.Success.Should().BeTrue();
+            result.Success.ShouldBeTrue();
         }
 
         [Test]
@@ -586,9 +586,9 @@ namespace AutoValidator.Tests
             var result = _subject.Custom(model, m => m.Number, num => num.HasValue, "{0} it is null").Validate();
 
             // assert
-            result.Success.Should().BeFalse();
-            result.Errors.Keys.Should().Contain("Number");
-            result.Errors["Number"].Should().Contain("Number it is null");
+            result.Success.ShouldBeFalse();
+            result.Errors.Keys.ShouldContain("Number");
+            result.Errors["Number"].ShouldContain("Number it is null");
         }
 
     }
