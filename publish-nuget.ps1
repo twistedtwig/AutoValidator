@@ -283,13 +283,14 @@ try {
 
     $names = ($packagesToPush | ForEach-Object { $_.Id }) -join ', '
     if (-not $Yes) {
-        $answer = Read-Host "Publish $names $Version to $Source? Packages cannot be deleted from nuget.org, only unlisted. [y/N]"
+        $answer = Read-Host "Publish $names $Version to ${Source}? Packages cannot be deleted from nuget.org, only unlisted. [y/N]"
         if ($answer -notmatch '^(y|yes)$') {
             Write-Host 'Not published. The packages are still in' $outputFolder
             return
         }
     }
 
+    $pushed = @()
     foreach ($package in $packagesToPush) {
         $packageFile = Join-Path $outputFolder "$($package.Id).$Version.nupkg"
         if (-not (Test-Path $packageFile)) {
@@ -300,8 +301,11 @@ try {
         # The symbols package (.snupkg) next to it is pushed automatically.
         & dotnet nuget push $packageFile --api-key $ApiKey --source $Source --skip-duplicate
         if ($LASTEXITCODE -ne 0) {
-            throw "Pushing $($package.Id) failed with exit code $LASTEXITCODE. Packages before it were published; fix the problem and run the script again with the same version (published packages are skipped)."
+            $publishedSoFar = if ($pushed.Count -gt 0) { "Already published: $($pushed -join ', ')." } else { 'Nothing was published.' }
+            throw "Pushing $($package.Id) failed with exit code $LASTEXITCODE (see the error above, e.g. an expired API key). $publishedSoFar Fix the problem and run the script again with the same version; packages already published are skipped."
         }
+
+        $pushed += $package.Id
     }
 
     if ($Tag) {
