@@ -200,6 +200,25 @@ dotnet build -p:NuGetAudit=false
 dotnet test -p:NuGetAudit=false
 ```
 
+## Publishing to nuget.org
+
+`publish-nuget.ps1` (PowerShell 7+, at the repository root) publishes `AutoValidator` and `AutoValidator.Extensions.DependencyInjection` together, at the same version:
+
+```powershell
+./publish-nuget.ps1 -PackOnly              # test and pack into artifacts/nuget/<version>, no publishing
+./publish-nuget.ps1                        # publish the <Version> from AutoValidator.csproj
+./publish-nuget.ps1 -Version 1.0.1 -Tag    # publish 1.0.1 and tag the commit build-1.0.1
+```
+
+It packs the current **commit** (cloned into a temporary folder), so uncommitted changes are never published. It stops if:
+- the commit has not been pushed (override with `-AllowUnpushed`);
+- the version already exists on nuget.org;
+- the version is not higher than the latest one there.
+
+It runs the tests, packs with symbols (`.snupkg`), asks for confirmation, then pushes. If a push fails part-way, run it again with the same version: packages already on nuget.org are skipped.
+
+**API key:** create one at https://www.nuget.org/account/apikeys with the **Push** scope and the glob pattern `AutoValidator*`. The script reads it from `-ApiKey`, else the `NUGET_API_KEY` environment variable, else a hidden prompt, and never stores it.
+
 ## TODO
  - [x] object validation does not always deal with custom expressions for the format string
  - [x] test error message override in classValidator, regular string validator and regular fluent validator

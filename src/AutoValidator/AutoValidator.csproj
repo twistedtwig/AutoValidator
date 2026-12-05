@@ -12,9 +12,16 @@
     <PackageTags>fluent validation validator auto</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageProjectUrl>https://github.com/twistedtwig/AutoValidator</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/twistedtwig/AutoValidator</RepositoryUrl>
+    <Authors>Jon Hawkins</Authors>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
     <Version>1.0.0</Version>
     <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
-    <Description>AutoValidator's aim is to create a simple, fluent and intiutive framework to validate data and models in your dotnet applications. Simply put; an application would validate some data and get a result object. That object would state sucess or failure and detail the failing data.</Description>
+    <Description>AutoValidator's aim is to create a simple, fluent and intuitive framework to validate data and models in your dotnet applications. Simply put; an application would validate some data and get a result object. That object would state success or failure and detail the failing data.</Description>
   </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" Visible="false" />
+  </ItemGroup>
 
 </Project>
