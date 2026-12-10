@@ -134,10 +134,23 @@ Available on `IValidatorExpression` (profiles) and `IValidator` (ad hoc, which t
 | `IsNotEmpty(Guid / Guid?, message)` | not null and not `Guid.Empty` | `{0} must not be empty` |
 | `MinValue(int / long / decimal, min, message)` | value >= min | `{1} should be at least {0}` |
 | `MaxValue(int / long / decimal, max, message)` | value <= max | `{1} should not be greater than {0}` |
+| `ValueBetween(int, min, max, message)` | min <= value <= max | `{2} must be between {0} and {1}` |
+| `TrimmedLengthBetween(string?, int min, int max, message)` | min <= trimmed length <= max (`null` counts as empty) | `{2} must be between {0} and {1} characters long, not counting leading and trailing spaces` |
+| `IsDefined(enum, message)` | value is one of the enum's defined values | `{0} is not a valid value` |
 
 String-length validators fail for `null` strings.
 
-Message format arguments are the validator's parameters (excluding the value and message), then the property name, then the value. For example with `LengthBetween`: `{0}` = min, `{1}` = max, `{2}` = property name, `{3}` = value.
+For optional values, the `IsNullOr...` validators pass when the value is `null` and otherwise check it:
+
+| Validator | Passes when | Default message |
+| --- | --- | --- |
+| `IsNullOrNotEmpty(Guid?, message)` | null, or not `Guid.Empty` | `{0} must be left out or not be empty` |
+| `IsNullOrMaxLength(string?, int max, message)` | null, or length <= max | `{1} should not be longer than {0}` |
+| `IsNullOrValueBetween(int?, min, max, message)` | null, or min <= value <= max | `{2} must be left out or be between {0} and {1}` |
+| `IsNullOrMinValue(int? / long?, min, message)` | null, or value >= min | `{1} must be left out or be at least {0}` |
+| `IsNullOrDefined(enum?, message)` | null, or one of the enum's defined values | `{0} is not a valid value` |
+
+Message format arguments are the validator's parameters (excluding the value and message), then the property name, then the value. For example with `LengthBetween`: `{0}` = min, `{1}` = max, `{2}` = property name, `{3}` = value. The message may also be built in place, for example as an interpolated string.
 
 Custom rules take a predicate and an optional message where `{0}` is the property name and `{1}` the value:
 

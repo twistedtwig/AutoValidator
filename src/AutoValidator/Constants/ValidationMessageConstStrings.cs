@@ -15,6 +15,12 @@ namespace AutoValidator.Constants
         public static string MaxValue => "{1} should not be greater than {0}";
         public static string StringLengthBetween => "{2} must be between {0} and {1} characters long";
         public static string GuidNotEmpty => "{0} must not be empty";
+        public static string GuidNullOrNotEmpty => "{0} must be left out or not be empty";
+        public static string StringTrimmedLengthBetween => "{2} must be between {0} and {1} characters long, not counting leading and trailing spaces";
+        public static string ValueBetween => "{2} must be between {0} and {1}";
+        public static string NullOrValueBetween => "{2} must be left out or be between {0} and {1}";
+        public static string NullOrMinValue => "{1} must be left out or be at least {0}";
+        public static string EnumDefined => "{0} is not a valid value";
 
         internal static IReadOnlyDictionary<string, string> DefaultMessages { get; } = new Dictionary<string, string>
         {
@@ -28,6 +34,14 @@ namespace AutoValidator.Constants
             ["MaxValue"] = MaxValue,
             ["LengthBetween"] = StringLengthBetween,
             ["IsNotEmpty"] = GuidNotEmpty,
+            ["IsNullOrNotEmpty"] = GuidNullOrNotEmpty,
+            ["TrimmedLengthBetween"] = StringTrimmedLengthBetween,
+            ["IsNullOrMaxLength"] = StringMaxLength,
+            ["ValueBetween"] = ValueBetween,
+            ["IsNullOrValueBetween"] = NullOrValueBetween,
+            ["IsNullOrMinValue"] = NullOrMinValue,
+            ["IsDefined"] = EnumDefined,
+            ["IsNullOrDefined"] = EnumDefined,
         };
     }
 }

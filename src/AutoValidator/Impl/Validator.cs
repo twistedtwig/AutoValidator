@@ -187,6 +187,96 @@ namespace AutoValidator.Impl
             return this;
         }
 
+        public IValidator IsNullOrNotEmpty(Guid? value, string propName, string? message = null)
+        {
+            if (!_expressionValidator.IsNullOrNotEmpty(value, message))
+            {
+                LogError(propName, GetErrorMessage((val, exp) => exp.IsNullOrNotEmpty(val, message), value, propName));
+            }
+
+            return this;
+        }
+
+        public IValidator TrimmedLengthBetween(string? text, int minLength, int maxLength, string propName, string? message = null)
+        {
+            if (!_expressionValidator.TrimmedLengthBetween(text, minLength, maxLength, message))
+            {
+                LogError(propName, GetErrorMessage((val, exp) => exp.TrimmedLengthBetween(val, minLength, maxLength, message), text, propName));
+            }
+
+            return this;
+        }
+
+        public IValidator IsNullOrMaxLength(string? text, int maxLength, string propName, string? message = null)
+        {
+            if (!_expressionValidator.IsNullOrMaxLength(text, maxLength, message))
+            {
+                LogError(propName, GetErrorMessage((val, exp) => exp.IsNullOrMaxLength(val, maxLength, message), text, propName));
+            }
+
+            return this;
+        }
+
+        public IValidator ValueBetween(int value, int min, int max, string propName, string? message = null)
+        {
+            if (!_expressionValidator.ValueBetween(value, min, max, message))
+            {
+                LogError(propName, GetErrorMessage((val, exp) => exp.ValueBetween(val, min, max, message), value, propName));
+            }
+
+            return this;
+        }
+
+        public IValidator IsNullOrValueBetween(int? value, int min, int max, string propName, string? message = null)
+        {
+            if (!_expressionValidator.IsNullOrValueBetween(value, min, max, message))
+            {
+                LogError(propName, GetErrorMessage((val, exp) => exp.IsNullOrValueBetween(val, min, max, message), value, propName));
+            }
+
+            return this;
+        }
+
+        public IValidator IsNullOrMinValue(int? value, int min, string propName, string? message = null)
+        {
+            if (!_expressionValidator.IsNullOrMinValue(value, min, message))
+            {
+                LogError(propName, GetErrorMessage((val, exp) => exp.IsNullOrMinValue(val, min, message), value, propName));
+            }
+
+            return this;
+        }
+
+        public IValidator IsNullOrMinValue(long? value, long min, string propName, string? message = null)
+        {
+            if (!_expressionValidator.IsNullOrMinValue(value, min, message))
+            {
+                LogError(propName, GetErrorMessage((val, exp) => exp.IsNullOrMinValue(val, min, message), value, propName));
+            }
+
+            return this;
+        }
+
+        public IValidator IsDefined<TEnum>(TEnum value, string propName, string? message = null) where TEnum : struct, Enum
+        {
+            if (!_expressionValidator.IsDefined(value, message))
+            {
+                LogError(propName, GetErrorMessage((val, exp) => exp.IsDefined(val, message), value, propName));
+            }
+
+            return this;
+        }
+
+        public IValidator IsNullOrDefined<TEnum>(TEnum? value, string propName, string? message = null) where TEnum : struct, Enum
+        {
+            if (!_expressionValidator.IsNullOrDefined(value, message))
+            {
+                LogError(propName, GetErrorMessage((val, exp) => exp.IsNullOrDefined(val, message), value, propName));
+            }
+
+            return this;
+        }
+
         public IValidator Custom<TMember>(TMember value, Func<TMember, bool> memberValidationFunc, string propName, string errorMessage)
         {
             if (!memberValidationFunc.Invoke(value))

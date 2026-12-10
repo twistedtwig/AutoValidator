@@ -138,6 +138,179 @@ namespace AutoValidator.Tests
             result.Errors["Name"].ShouldBe(new[] { "Name needs 3-20 chars, got 'T'" });
         }
 
+        [Test]
+        public void Validate_GivenInterpolatedCustomMessage_UsesWholeMessage()
+        {
+            var maximum = 20;
+            var expression = new MappingExpression<CommandModel>();
+            expression.ForMember(command => command.Name, (name, validator) => validator.LengthBetween(name, 3, maximum, $"Names are 3 to {maximum} characters."));
+
+            var result = expression.Validate(new CommandModel { Name = "T" }, new ValidatorSettings());
+
+            result.Errors["Name"].ShouldBe(new[] { "Names are 3 to 20 characters." });
+        }
+
+        [TestCase(null, true)]
+        [TestCase("00000000-0000-0000-0000-000000000000", false)]
+        [TestCase("6f9619ff-8b86-d011-b42d-00cf4fc964ff", true)]
+        public void IsNullOrNotEmpty_GivenNullableGuid_ReturnsExpectedSuccess(string value, bool expected)
+        {
+            Guid? guid = value == null ? null : Guid.Parse(value);
+
+            new Validator().IsNullOrNotEmpty(guid, "AreaId").Validate().Success.ShouldBe(expected);
+        }
+
+        [TestCase(null, false)]
+        [TestCase("  a  ", false)]
+        [TestCase(" abc ", true)]
+        [TestCase("abcde", true)]
+        [TestCase("abcdef", false)]
+        public void TrimmedLengthBetween_GivenText_ReturnsExpectedSuccess(string text, bool expected)
+        {
+            new Validator().TrimmedLengthBetween(text, 3, 5, "Name").Validate().Success.ShouldBe(expected);
+        }
+
+        [TestCase(null, true)]
+        [TestCase("abc", true)]
+        [TestCase("abcd", false)]
+        public void IsNullOrMaxLength_GivenText_ReturnsExpectedSuccess(string text, bool expected)
+        {
+            new Validator().IsNullOrMaxLength(text, 3, "Description").Validate().Success.ShouldBe(expected);
+        }
+
+        [TestCase(-1, false)]
+        [TestCase(0, true)]
+        [TestCase(50, true)]
+        [TestCase(51, false)]
+        public void ValueBetween_GivenInt_ReturnsExpectedSuccess(int value, bool expected)
+        {
+            new Validator().ValueBetween(value, 0, 50, "Target").Validate().Success.ShouldBe(expected);
+        }
+
+        [TestCase(null, true)]
+        [TestCase(1, false)]
+        [TestCase(2, true)]
+        [TestCase(1000, true)]
+        [TestCase(1001, false)]
+        public void IsNullOrValueBetween_GivenNullableInt_ReturnsExpectedSuccess(int? value, bool expected)
+        {
+            new Validator().IsNullOrValueBetween(value, 2, 1000, "MaximumMembers").Validate().Success.ShouldBe(expected);
+        }
+
+        [TestCase(null, true)]
+        [TestCase(0, false)]
+        [TestCase(1, true)]
+        public void IsNullOrMinValue_GivenNullableInt_ReturnsExpectedSuccess(int? value, bool expected)
+        {
+            new Validator().IsNullOrMinValue(value, 1, "Level").Validate().Success.ShouldBe(expected);
+        }
+
+        [TestCase(null, true)]
+        [TestCase(-1L, false)]
+        [TestCase(0L, true)]
+        public void IsNullOrMinValue_GivenNullableLong_ReturnsExpectedSuccess(long? value, bool expected)
+        {
+            new Validator().IsNullOrMinValue(value, 0L, "Credits").Validate().Success.ShouldBe(expected);
+        }
+
+        [TestCase(Colour.Red, true)]
+        [TestCase((Colour)7, false)]
+        public void IsDefined_GivenEnum_ReturnsExpectedSuccess(Colour value, bool expected)
+        {
+            new Validator().IsDefined(value, "Colour").Validate().Success.ShouldBe(expected);
+        }
+
+        [TestCase(null, true)]
+        [TestCase(Colour.Blue, true)]
+        [TestCase((Colour)7, false)]
+        public void IsNullOrDefined_GivenNullableEnum_ReturnsExpectedSuccess(Colour? value, bool expected)
+        {
+            new Validator().IsNullOrDefined(value, "Colour").Validate().Success.ShouldBe(expected);
+        }
+
+        [Test]
+        public void Validate_GivenOptionalRulesAndInvalidModel_ReturnsDefaultErrors()
+        {
+            var model = new OptionalModel
+            {
+                AreaId = Guid.Empty,
+                Name = " a ",
+                Description = "too long",
+                Target = 60,
+                MaximumMembers = 1,
+                Level = 0,
+                Credits = -1,
+                Colour = (Colour)7,
+                FilterColour = (Colour)8,
+            };
+
+            var result = CreateOptionalExpression().Validate(model, new ValidatorSettings());
+
+            result.Success.ShouldBeFalse();
+            result.Errors["AreaId"].ShouldBe(new[] { "AreaId must be left out or not be empty" });
+            result.Errors["Name"].ShouldBe(new[] { "Name must be between 2 and 5 characters long, not counting leading and trailing spaces" });
+            result.Errors["Description"].ShouldBe(new[] { "Description should not be longer than 5" });
+            result.Errors["Target"].ShouldBe(new[] { "Target must be between 0 and 50" });
+            result.Errors["MaximumMembers"].ShouldBe(new[] { "MaximumMembers must be left out or be between 2 and 1000" });
+            result.Errors["Level"].ShouldBe(new[] { "Level must be left out or be at least 1" });
+            result.Errors["Credits"].ShouldBe(new[] { "Credits must be left out or be at least 0" });
+            result.Errors["Colour"].ShouldBe(new[] { "Colour is not a valid value" });
+            result.Errors["FilterColour"].ShouldBe(new[] { "FilterColour is not a valid value" });
+        }
+
+        [Test]
+        public void Validate_GivenOptionalRulesAndEmptyOptionalValues_ReturnsSuccess()
+        {
+            var model = new OptionalModel { Name = "abc", Target = 1, Colour = Colour.Red };
+
+            var result = CreateOptionalExpression().Validate(model, new ValidatorSettings());
+
+            result.Success.ShouldBeTrue();
+        }
+
+        public enum Colour
+        {
+            Red,
+            Blue,
+        }
+
+        private sealed class OptionalModel
+        {
+            public Guid? AreaId { get; set; }
+
+            public string? Name { get; set; }
+
+            public string? Description { get; set; }
+
+            public int Target { get; set; }
+
+            public int? MaximumMembers { get; set; }
+
+            public int? Level { get; set; }
+
+            public long? Credits { get; set; }
+
+            public Colour Colour { get; set; }
+
+            public Colour? FilterColour { get; set; }
+        }
+
+        private static MappingExpression<OptionalModel> CreateOptionalExpression()
+        {
+            var expression = new MappingExpression<OptionalModel>();
+            expression
+                .ForMember(model => model.AreaId, (areaId, validator) => validator.IsNullOrNotEmpty(areaId, null))
+                .ForMember(model => model.Name, (name, validator) => validator.TrimmedLengthBetween(name, 2, 5, null))
+                .ForMember(model => model.Description, (description, validator) => validator.IsNullOrMaxLength(description, 5, null))
+                .ForMember(model => model.Target, (target, validator) => validator.ValueBetween(target, 0, 50, null))
+                .ForMember(model => model.MaximumMembers, (maximumMembers, validator) => validator.IsNullOrValueBetween(maximumMembers, 2, 1000, null))
+                .ForMember(model => model.Level, (level, validator) => validator.IsNullOrMinValue(level, 1, null))
+                .ForMember(model => model.Credits, (credits, validator) => validator.IsNullOrMinValue(credits, 0L, null))
+                .ForMember(model => model.Colour, (colour, validator) => validator.IsDefined(colour, null))
+                .ForMember(model => model.FilterColour, (filterColour, validator) => validator.IsNullOrDefined(filterColour, null));
+            return expression;
+        }
+
         private static MappingExpression<CommandModel> CreateExpression()
         {
             var expression = new MappingExpression<CommandModel>();
