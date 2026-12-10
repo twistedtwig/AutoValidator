@@ -92,6 +92,24 @@ namespace AutoValidator.Interfaces
         /// <returns></returns>
         IValidator IsNotNull(object? obj, string propName, string? message = null);
 
+        IValidator IsNullOrNotEmpty(Guid? value, string propName, string? message = null);
+
+        IValidator TrimmedLengthBetween(string? text, int minLength, int maxLength, string propName, string? message = null);
+
+        IValidator IsNullOrMaxLength(string? text, int maxLength, string propName, string? message = null);
+
+        IValidator ValueBetween(int value, int min, int max, string propName, string? message = null);
+
+        IValidator IsNullOrValueBetween(int? value, int min, int max, string propName, string? message = null);
+
+        IValidator IsNullOrMinValue(int? value, int min, string propName, string? message = null);
+
+        IValidator IsNullOrMinValue(long? value, long min, string propName, string? message = null);
+
+        IValidator IsDefined<TEnum>(TEnum value, string propName, string? message = null) where TEnum : struct, Enum;
+
+        IValidator IsNullOrDefined<TEnum>(TEnum? value, string propName, string? message = null) where TEnum : struct, Enum;
+
         /// <summary>
         /// Custom validation expression
         /// </summary>
@@ -207,6 +225,49 @@ namespace AutoValidator.Interfaces
         /// <param name="obj"></param>
         /// <returns></returns>
         bool IsNotNull(object? obj, string? message = null);
+
+        /// <summary>
+        /// Checks a Guid is either null or not Guid.Empty, for optional ids
+        /// </summary>
+        bool IsNullOrNotEmpty(Guid? value, string? message = null);
+
+        /// <summary>
+        /// Checks a string's length, ignoring leading and trailing white space, is between minLength and maxLength (inclusive).
+        /// Null strings count as empty.
+        /// </summary>
+        bool TrimmedLengthBetween(string? text, int minLength, int maxLength, string? message = null);
+
+        /// <summary>
+        /// Checks a string is either null or no longer than maxLength, for optional text
+        /// </summary>
+        bool IsNullOrMaxLength(string? text, int maxLength, string? message = null);
+
+        /// <summary>
+        /// Checks the value is between min and max (inclusive)
+        /// </summary>
+        bool ValueBetween(int value, int min, int max, string? message = null);
+
+        /// <summary>
+        /// Checks the value is either null or between min and max (inclusive)
+        /// </summary>
+        bool IsNullOrValueBetween(int? value, int min, int max, string? message = null);
+
+        /// <summary>
+        /// Checks the value is either null or at least min
+        /// </summary>
+        bool IsNullOrMinValue(int? value, int min, string? message = null);
+
+        bool IsNullOrMinValue(long? value, long min, string? message = null);
+
+        /// <summary>
+        /// Checks the value is one of the enum's defined values
+        /// </summary>
+        bool IsDefined<TEnum>(TEnum value, string? message = null) where TEnum : struct, Enum;
+
+        /// <summary>
+        /// Checks the value is either null or one of the enum's defined values
+        /// </summary>
+        bool IsNullOrDefined<TEnum>(TEnum? value, string? message = null) where TEnum : struct, Enum;
     }
 
 }

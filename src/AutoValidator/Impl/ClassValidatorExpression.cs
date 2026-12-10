@@ -89,5 +89,51 @@ namespace AutoValidator.Impl
         {
             return obj != null;
         }
+
+        public bool IsNullOrNotEmpty(Guid? value, string? message = null)
+        {
+            return !value.HasValue || value.Value != Guid.Empty;
+        }
+
+        public bool TrimmedLengthBetween(string? text, int minLength, int maxLength, string? message = null)
+        {
+            var length = text?.Trim().Length ?? 0;
+            return length >= minLength && length <= maxLength;
+        }
+
+        public bool IsNullOrMaxLength(string? text, int maxLength, string? message = null)
+        {
+            return text == null || text.Length <= maxLength;
+        }
+
+        public bool ValueBetween(int value, int min, int max, string? message = null)
+        {
+            return value >= min && value <= max;
+        }
+
+        public bool IsNullOrValueBetween(int? value, int min, int max, string? message = null)
+        {
+            return !value.HasValue || ValueBetween(value.Value, min, max);
+        }
+
+        public bool IsNullOrMinValue(int? value, int min, string? message = null)
+        {
+            return !value.HasValue || value.Value >= min;
+        }
+
+        public bool IsNullOrMinValue(long? value, long min, string? message = null)
+        {
+            return !value.HasValue || value.Value >= min;
+        }
+
+        public bool IsDefined<TEnum>(TEnum value, string? message = null) where TEnum : struct, Enum
+        {
+            return Enum.IsDefined(typeof(TEnum), value);
+        }
+
+        public bool IsNullOrDefined<TEnum>(TEnum? value, string? message = null) where TEnum : struct, Enum
+        {
+            return !value.HasValue || IsDefined(value.Value);
+        }
     }
 }
